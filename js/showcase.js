@@ -1,149 +1,45 @@
-// NetPortal ekran görüntüleri vitrini: veri eşitleme, kategori filtreleme ve lightbox modalı.
+// NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, 12 ekranlı galeri,
+// tam boy lightbox modalı, mobil menü kapanışı ve çalışan demo talep formu.
 import { SCREENSHOT_ITEMS } from "../data/screenshots.js";
 
-// Her ekran kartı için gerçek görsel yoksa gösterilecek yüksek detaylı canlı NetPortal arayüz şablonları
-const MOCK_HTML_MAP = {
-  "egitim-lms": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>Eğitimlerim · StrictEducationPlayer</span><span class="np-mock__pill">%94 İzlendi (≥%90)</span></div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>Çok Tehlikeli İSG Eğitimi (16 Saat)</span><b>Tamamlandı</b></div>
-        <div class="np-mock__row"><span>Ön Test 55 → Son Test 90 (+%64 Gelişim)</span><b>Baraj: 70 Geçti</b></div>
-        <div class="np-mock__row"><span>KVKK Farkındalık ve Veri Güvenliği</span><b>Sınav Açık</b></div>
-        <div class="np-mock__row"><span>Eğitim Takvimi · 4 Aktif Oturum</span><b>Atandı</b></div>
-      </div>
-    </div>`,
-  "sertifika-qr": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>Public QR Sertifika Doğrulama (İSG Ek-1)</span><span class="np-mock__pill np-mock__pill--seal">ACTIVE · KVKK Maskeli</span></div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>Katılımcı (Zero-TCKN): Se*** Ba***</span><b>ISCO-08: 2211</b></div>
-        <div class="np-mock__row"><span>Tehlike Sınıfı: Çok Tehlikeli (1 Yıl Geçerli)</span><b>28.11.2027</b></div>
-        <div class="np-mock__row"><span>Otomatik Yenileme: 30-15-7 Gün Hatırlatıcı</span><b>WhatsApp Aktif</b></div>
-      </div>
-    </div>`,
-  "izin-ozluk": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>4857 İzin ve KVKK Özlük Dosyası</span><span class="np-mock__pill np-mock__pill--seal">Zero-TCKN Koruma</span></div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>4857 Md. 53 Hakediş (6–14 Yıl · 50+ Yaş)</span><b>20 Gün Yıllık</b></div>
-        <div class="np-mock__row"><span>Resmi A4 PDF İzin Formu (3 İmza)</span><b>Onaylandı</b></div>
-        <div class="np-mock__row"><span>Özlük Evrak Kontrolü (SHA-256 · Barkod Tekil)</span><b>Doğrulandı</b></div>
-        <div class="np-mock__row"><span>e-Devlet 4A İşe Giriş &amp; Bordro İcmali</span><b>Güncel</b></div>
-      </div>
-    </div>`,
-  "kalite-edys": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>ISO 9001 / SKS Doküman ve Okudum-Anladım</span><span class="np-mock__pill np-mock__pill--seal">Filigranlı PDF</span></div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>PR-SKS-012 · Enfeksiyon Kontrol v4.2</span><b>%98 Okundu</b></div>
-        <div class="np-mock__row"><span>Son Sayfa Kilitli Okudum-Anladım Onayı</span><b>WhatsApp İletildi</b></div>
-        <div class="np-mock__row"><span>OnlyOffice Ön İzleme &amp; Obsolete Arşiv</span><b>Revizyon Aktif</b></div>
-      </div>
-    </div>`,
-  "dof-cihaz": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>DÖF / CAPA, İOBS ve Birim Cihazları</span><span class="np-mock__pill np-mock__pill--navy">Denetim Bulgusu</span></div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>DÖF-418 · Denetim Bulgusundan PUKÖ Dönüşümü</span><b>Doğrulamada</b></div>
-        <div class="np-mock__row"><span>İOBS-104 · Ameliyathane Olay Bildirimi</span><b>Komite Onaylı</b></div>
-        <div class="np-mock__row"><span>MR-02 Radyoloji Cihazı · Kalibrasyon Takvimi</span><b>14 Gün Kaldı</b></div>
-      </div>
-    </div>`,
-  "sealcore-denetim": `
-    <div class="np-mock">
-      <div class="np-mock__head"><span>SealCore RFC 3161 (.tsr) ve Dış Denetçi</span><span class="np-mock__pill np-mock__pill--seal">Zero-PII Mühür</span></div>
-      <div class="np-mock__hash">RFC 3161 .tsr · SHA-256: 9f4c82d1...e71b · 28.11.2026 15:04:12 UTC+3</div>
-      <div class="np-mock__table">
-        <div class="np-mock__row"><span>5 Klasörlü Denetim Kanıt Paketi (ZIP)</span><b>Hazır</b></div>
-        <div class="np-mock__row"><span>Süreli Dış Denetçi Bağlantısı (24/48/72s)</span><b>Salt-Okunur</b></div>
-      </div>
-    </div>`
-};
+const EKRAN_HARITASI = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
+const SAYFA_BOYUTU = 6;
 
-// Sayfadaki kartları data/screenshots.js ile senkronize eder ve lightbox'ı yönetir
-function vitriniBaslat() {
-  const bolum = document.getElementById("ekranlar");
+function etkileşimiBaslat() {
+  // 1. Lightbox modal kontrolü (hem süreç önizlemeleri hem galeri kartları açar)
   const diyalog = document.getElementById("np-lightbox");
-  if (!bolum || !diyalog) return;
-
-  const filtreButonlari = Array.from(bolum.querySelectorAll(".np-filter-btn"));
-  const kartlar = Array.from(bolum.querySelectorAll(".np-screen-card"));
-
-  const ogeHaritasi = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
-  let aktifKategori = "all";
-  let aktifIndeks = 0;
-  let sonTetikleyen = null;
-
-  // Gerçek ekran görüntüsü dosyası tanımlanmış kartlarda yer tutucuyu <img> ile değiştir
-  for (const kart of kartlar) {
-    const id = kart.getAttribute("data-screen-id");
-    const kayit = ogeHaritasi.get(id);
-    if (!kayit) continue;
-
-    const gorunumAlani = kart.querySelector(".np-browser__viewport");
-    if (gorunumAlani && kayit.image) {
-      gorunumAlani.innerHTML = `<img class="np-browser__img" src="${kayit.image}" alt="${kayit.alt}" loading="lazy">`;
-    }
-  }
-
-  // Seçili kategoriye göre görünür kartların dizinini döndürür
-  function gorunurKayitlar() {
-    return SCREENSHOT_ITEMS.filter(
-      (oge) => aktifKategori === "all" || oge.category === aktifKategori
-    );
-  }
-
-  // Kategori filtresini uygular
-  function filtreUygula(kategori) {
-    aktifKategori = kategori;
-    for (const btn of filtreButonlari) {
-      const secili = btn.getAttribute("data-filter") === kategori;
-      btn.setAttribute("aria-pressed", secili ? "true" : "false");
-    }
-    for (const kart of kartlar) {
-      const kartKat = kart.getAttribute("data-category");
-      const goster = kategori === "all" || kartKat === kategori;
-      kart.hidden = !goster;
-    }
-  }
-
-  for (const btn of filtreButonlari) {
-    btn.addEventListener("click", () => {
-      filtreUygula(btn.getAttribute("data-filter") || "all");
-    });
-  }
-
-  // Lightbox içeriğini belirli bir kayda göre günceller
   const lbBaslik = document.getElementById("np-lb-title");
   const lbKategori = document.getElementById("np-lb-cat");
   const lbUrl = document.getElementById("np-lb-url");
   const lbGorunum = document.getElementById("np-lb-viewport");
   const lbAciklama = document.getElementById("np-lb-desc");
+  const lbSayac = document.getElementById("np-lb-counter");
   const lbKapat = document.getElementById("np-lb-close");
   const lbOnceki = document.getElementById("np-lb-prev");
   const lbSonraki = document.getElementById("np-lb-next");
 
-  function lightboxGuncelle(kayit) {
-    if (!kayit) return;
+  let lbListe = SCREENSHOT_ITEMS;
+  let lbIndeks = 0;
+  let sonTetikleyen = null;
+
+  function lightboxGuncelle() {
+    const kayit = lbListe[lbIndeks];
+    if (!kayit || !diyalog) return;
     lbBaslik.textContent = kayit.title;
     lbKategori.textContent = kayit.categoryLabel;
     lbUrl.textContent = kayit.url;
     lbAciklama.textContent = kayit.description;
-
-    if (kayit.image) {
-      lbGorunum.innerHTML = `<img src="${kayit.image}" alt="${kayit.alt}">`;
-    } else {
-      lbGorunum.innerHTML = MOCK_HTML_MAP[kayit.id] || `<div class="np-mock"><div class="np-mock__head"><span>${kayit.title}</span></div></div>`;
-    }
+    if (lbSayac) lbSayac.textContent = `${lbIndeks + 1} / ${lbListe.length}`;
+    lbGorunum.innerHTML = `<img src="${kayit.image}" alt="${kayit.alt}" width="1280" height="800">`;
   }
 
-  function lightboxAc(screenId, tetikleyen) {
-    const liste = gorunurKayitlar();
-    const bulunan = liste.findIndex((item) => item.id === screenId);
-    aktifIndeks = bulunan >= 0 ? bulunan : 0;
+  function lightboxAc(screenId, tetikleyen, liste = SCREENSHOT_ITEMS) {
+    if (!diyalog) return;
+    lbListe = liste.length ? liste : SCREENSHOT_ITEMS;
+    const bulunan = lbListe.findIndex((item) => item.id === screenId);
+    lbIndeks = bulunan >= 0 ? bulunan : 0;
     sonTetikleyen = tetikleyen || null;
-    lightboxGuncelle(liste[aktifIndeks]);
+    lightboxGuncelle();
     if (typeof diyalog.showModal === "function") {
       diyalog.showModal();
     } else {
@@ -152,49 +48,214 @@ function vitriniBaslat() {
   }
 
   function lightboxGezin(yon) {
-    const liste = gorunurKayitlar();
-    if (!liste.length) return;
-    aktifIndeks = (aktifIndeks + yon + liste.length) % liste.length;
-    lightboxGuncelle(liste[aktifIndeks]);
+    if (!lbListe.length) return;
+    lbIndeks = (lbIndeks + yon + lbListe.length) % lbListe.length;
+    lightboxGuncelle();
   }
 
-  for (const kart of kartlar) {
-    const tetik = kart.querySelector(".np-screen-card__trigger");
-    if (!tetik) continue;
-    tetik.addEventListener("click", () => {
-      lightboxAc(kart.getAttribute("data-screen-id"), tetik);
+  if (diyalog) {
+    lbKapat?.addEventListener("click", () => diyalog.close());
+    lbOnceki?.addEventListener("click", () => lightboxGezin(-1));
+    lbSonraki?.addEventListener("click", () => lightboxGezin(1));
+    diyalog.addEventListener("click", (olay) => {
+      if (olay.target === diyalog) diyalog.close();
+    });
+    diyalog.addEventListener("keydown", (olay) => {
+      if (olay.key === "ArrowLeft") {
+        olay.preventDefault();
+        lightboxGezin(-1);
+      } else if (olay.key === "ArrowRight") {
+        olay.preventDefault();
+        lightboxGezin(1);
+      }
+    });
+    diyalog.addEventListener("close", () => {
+      if (sonTetikleyen && typeof sonTetikleyen.focus === "function") {
+        sonTetikleyen.focus();
+      }
     });
   }
 
-  lbKapat?.addEventListener("click", () => diyalog.close());
-  lbOnceki?.addEventListener("click", () => lightboxGezin(-1));
-  lbSonraki?.addEventListener("click", () => lightboxGezin(1));
+  // 2. Şirket İçi İSG ve Sağlıkta SKS bölümlerindeki etkileşimli süreç sekmeleri
+  for (const kapsayici of document.querySelectorAll("[data-np-tabs]")) {
+    const sekmeler = Array.from(kapsayici.querySelectorAll(".np-step-tab"));
+    const urlEl = kapsayici.querySelector("[data-tab-url]");
+    const badgeEl = kapsayici.querySelector("[data-tab-badge]");
+    const imgEl = kapsayici.querySelector("[data-tab-img]");
+    const titleEl = kapsayici.querySelector("[data-tab-title]");
+    const descEl = kapsayici.querySelector("[data-tab-desc]");
+    const zoomBtn = kapsayici.querySelector("[data-tab-zoom]");
 
-  // Dış alana tıklandığında modalı kapat
-  diyalog.addEventListener("click", (olay) => {
-    if (olay.target === diyalog) diyalog.close();
-  });
+    let aktifEkranId = sekmeler[0]?.getAttribute("data-screen") || "";
 
-  // Açıkken klavye ok tuşlarıyla gezinme
-  diyalog.addEventListener("keydown", (olay) => {
-    if (olay.key === "ArrowLeft") {
-      olay.preventDefault();
-      lightboxGezin(-1);
-    } else if (olay.key === "ArrowRight") {
-      olay.preventDefault();
-      lightboxGezin(1);
+    function sekmeSec(buton) {
+      const ekranId = buton.getAttribute("data-screen");
+      const kayit = EKRAN_HARITASI.get(ekranId);
+      if (!kayit) return;
+      aktifEkranId = ekranId;
+
+      for (const s of sekmeler) {
+        const secili = s === buton;
+        s.setAttribute("aria-selected", secili ? "true" : "false");
+        s.classList.toggle("is-active", secili);
+      }
+
+      if (urlEl) urlEl.textContent = kayit.url;
+      if (badgeEl) badgeEl.textContent = kayit.badge || kayit.categoryLabel;
+      if (titleEl) titleEl.textContent = kayit.title;
+      if (descEl) descEl.textContent = kayit.description;
+      if (imgEl) {
+        imgEl.src = kayit.thumb;
+        imgEl.alt = kayit.alt;
+      }
     }
-  });
 
-  diyalog.addEventListener("close", () => {
-    if (sonTetikleyen && typeof sonTetikleyen.focus === "function") {
-      sonTetikleyen.focus();
+    for (const sekme of sekmeler) {
+      sekme.addEventListener("click", () => sekmeSec(sekme));
     }
-  });
+
+    zoomBtn?.addEventListener("click", () => {
+      lightboxAc(aktifEkranId, zoomBtn, SCREENSHOT_ITEMS);
+    });
+  }
+
+  // 3. 12 Ekranlı Galeri: Kategori Filtreleme + 2 Sayfalık Görünüm
+  const bolum = document.getElementById("ekranlar");
+  if (bolum) {
+    const filtreButonlari = Array.from(bolum.querySelectorAll(".np-filter-btn"));
+    const kartlar = Array.from(bolum.querySelectorAll(".np-screen-card"));
+    const sayfalama = bolum.querySelector(".np-pager");
+    const sayfaButonlari = Array.from(bolum.querySelectorAll(".np-page-btn"));
+
+    let aktifKategori = "all";
+    let aktifSayfa = 1;
+
+    function gorunurKayitlar() {
+      return SCREENSHOT_ITEMS.filter(
+        (oge) => aktifKategori === "all" || oge.category === aktifKategori
+      );
+    }
+
+    function galeriGuncelle() {
+      for (const btn of filtreButonlari) {
+        const secili = btn.getAttribute("data-filter") === aktifKategori;
+        btn.setAttribute("aria-pressed", secili ? "true" : "false");
+      }
+
+      const sayfaModu = aktifKategori === "all";
+      if (sayfalama) sayfalama.hidden = !sayfaModu;
+
+      for (const pBtn of sayfaButonlari) {
+        const pNo = Number(pBtn.getAttribute("data-page") || "1");
+        pBtn.setAttribute("aria-pressed", pNo === aktifSayfa ? "true" : "false");
+      }
+
+      const bas = (aktifSayfa - 1) * SAYFA_BOYUTU;
+      const bit = bas + SAYFA_BOYUTU;
+
+      kartlar.forEach((kart, idx) => {
+        const kartKat = kart.getAttribute("data-category");
+        const kategoriUygun = sayfaModu || kartKat === aktifKategori;
+        const sayfaUygun = !sayfaModu || (idx >= bas && idx < bit);
+        kart.hidden = !(kategoriUygun && sayfaUygun);
+      });
+    }
+
+    for (const btn of filtreButonlari) {
+      btn.addEventListener("click", () => {
+        aktifKategori = btn.getAttribute("data-filter") || "all";
+        aktifSayfa = 1;
+        galeriGuncelle();
+      });
+    }
+
+    for (const pBtn of sayfaButonlari) {
+      pBtn.addEventListener("click", () => {
+        aktifSayfa = Number(pBtn.getAttribute("data-page") || "1");
+        galeriGuncelle();
+      });
+    }
+
+    for (const kart of kartlar) {
+      const tetik = kart.querySelector(".np-screen-card__trigger");
+      if (!tetik) continue;
+      tetik.addEventListener("click", () => {
+        lightboxAc(kart.getAttribute("data-screen-id"), tetik, gorunurKayitlar());
+      });
+    }
+
+    galeriGuncelle();
+  }
+
+  // 4. Mobil menüde bölüm bağlantısına tıklandığında menüyü kapat
+  const ustBar = document.querySelector("header.nav");
+  const menuToggle = document.querySelector(".nav__toggle");
+  if (ustBar) {
+    for (const link of ustBar.querySelectorAll('.nav__links a[href^="#"]')) {
+      link.addEventListener("click", () => {
+        if (ustBar.classList.contains("is-open")) {
+          ustBar.classList.remove("is-open");
+          document.body.classList.remove("nav-locked");
+          menuToggle?.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  }
+
+  // 5. Çalışan Demo Talep Formu (E-posta taslağı + Pano kopyalama, form action yok)
+  const demoForm = document.getElementById("np-demo-form");
+  const demoSonuc = document.getElementById("np-demo-result");
+  const demoMailto = document.getElementById("np-demo-mailto");
+  const demoKopyala = document.getElementById("np-demo-copy");
+  const demoOzet = document.getElementById("np-demo-summary");
+
+  if (demoForm && demoSonuc) {
+    let sonMetin = "";
+    demoForm.addEventListener("submit", (olay) => {
+      olay.preventDefault();
+      if (!demoForm.reportValidity()) return;
+
+      const ad = document.getElementById("f-name")?.value.trim() || "";
+      const kurum = document.getElementById("f-company")?.value.trim() || "";
+      const eposta = document.getElementById("f-email")?.value.trim() || "";
+      const modul = document.getElementById("f-focus")?.value.trim() || "";
+
+      sonMetin = [
+        "NetPortal Kurumsal Demo Talebi",
+        `Ad Soyad: ${ad}`,
+        `Kurum Adı: ${kurum}`,
+        `Kurumsal E-posta: ${eposta}`,
+        `Öncelikli Kapsam: ${modul}`
+      ].join("\n");
+
+      const konu = encodeURIComponent(`NetPortal Demo Talebi - ${kurum}`);
+      const govde = encodeURIComponent(sonMetin);
+      if (demoMailto) {
+        demoMailto.href = `mailto:info@netportal.com.tr?subject=${konu}&body=${govde}`;
+      }
+      if (demoOzet) {
+        demoOzet.textContent = `${kurum} (${ad}) için canlı demo talebiniz hazırlandı. E-posta taslağını açabilir veya özeti kopyalayabilirsiniz.`;
+      }
+      demoSonuc.hidden = false;
+    });
+
+    demoKopyala?.addEventListener("click", async () => {
+      if (!sonMetin) return;
+      try {
+        await navigator.clipboard.writeText(sonMetin);
+        demoKopyala.textContent = "Talep Kopyalandı ✓";
+        setTimeout(() => {
+          demoKopyala.textContent = "Özeti Kopyala";
+        }, 2400);
+      } catch {
+        demoKopyala.textContent = "info@netportal.com.tr";
+      }
+    });
+  }
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", vitriniBaslat);
+  document.addEventListener("DOMContentLoaded", etkileşimiBaslat);
 } else {
-  vitriniBaslat();
+  etkileşimiBaslat();
 }
