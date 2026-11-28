@@ -1,0 +1,6 @@
+# Yerel test, tarayıcı profilleri ve işletim sistemi geçici dosyaları
+.taste-skill/
+shots/
+node_modules/
+.DS_Store
+*.log

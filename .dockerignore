@@ -1,0 +1,12 @@
+# Docker imajına dahil edilmeyecek yerel geliştirme ve geçici dosyalar
+.git
+.gitignore
+.taste-skill
+shots
+node_modules
+.DS_Store
+Dockerfile
+.dockerignore
+nginx.conf
+scripts
+*.log
