@@ -5,8 +5,5 @@
 shots
 node_modules
 .DS_Store
-Dockerfile
-.dockerignore
-nginx.conf
 scripts
 *.log

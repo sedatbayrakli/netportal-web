@@ -10,8 +10,15 @@ ENV TZ=Europe/Istanbul
 # Özel Nginx yapılandırmasını varsayılan sunucu tanımıyla değiştir
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Statik web dosyalarını Nginx kök dizinine kopyala
-COPY . /usr/share/nginx/html/
+# Yalnızca üretim web dosyalarını Nginx kök dizinine kopyala
+COPY index.html privacy.html terms.html favicon.svg share.jpg /usr/share/nginx/html/
+COPY assets /usr/share/nginx/html/assets
+COPY css /usr/share/nginx/html/css
+COPY data /usr/share/nginx/html/data
+COPY images /usr/share/nginx/html/images
+COPY js /usr/share/nginx/html/js
+COPY screenshots /usr/share/nginx/html/screenshots
+RUN rm -f /usr/share/nginx/html/screenshots/README.md
 
 # HTTP trafiği için 80 numaralı portu dışa aç
 EXPOSE 80
