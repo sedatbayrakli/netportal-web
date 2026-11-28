@@ -213,12 +213,12 @@ function etkileşimiBaslat() {
     let sonMetin = "";
     demoForm.addEventListener("submit", (olay) => {
       olay.preventDefault();
-      if (!demoForm.reportValidity()) return;
+      if (!demoForm.checkValidity()) return;
 
       const ad = document.getElementById("f-name")?.value.trim() || "";
-      const kurum = document.getElementById("f-company")?.value.trim() || "";
+      const kurum = document.getElementById("f-org")?.value.trim() || "";
       const eposta = document.getElementById("f-email")?.value.trim() || "";
-      const modul = document.getElementById("f-focus")?.value.trim() || "";
+      const modul = document.getElementById("f-module")?.value.trim() || "";
 
       sonMetin = [
         "NetPortal Kurumsal Demo Talebi",
