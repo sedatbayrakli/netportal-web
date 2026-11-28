@@ -748,6 +748,23 @@
   margin-bottom: var(--s-5);
 }
 
+#ekranlar .group[hidden] {
+  display: none;
+}
+
+#ekranlar.is-single-row {
+  --h: 1;
+  --hm: 1;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+#ekranlar.is-single-row > .wrap {
+  grid-template-rows: auto;
+  row-gap: 0;
+}
+
 .np-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1074,6 +1091,9 @@
   #ekranlar {
     --h: 2;
   }
+  #ekranlar.is-single-row {
+    --h: 1;
+  }
   #ekranlar .section-head {
     margin-bottom: var(--s-2);
   }
@@ -1110,6 +1130,9 @@
 @media (max-width: 639px) {
   #ekranlar {
     --hm: 2;
+  }
+  #ekranlar.is-single-row {
+    --hm: 1;
   }
   #ekranlar .section-head {
     margin-bottom: var(--s-2);

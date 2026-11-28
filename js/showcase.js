@@ -119,11 +119,15 @@ function etkileşimiBaslat() {
     });
   }
 
-  // 3. 12 Ekranlı Galeri: Kategori Filtreleme + 2 Sayfalık Görünüm
+  // 3. 12 Ekranlı Galeri: Kategori Filtreleme + 2 Sayfalık Düzgün Satır Yerleşimi
   const bolum = document.getElementById("ekranlar");
   if (bolum) {
     const filtreButonlari = Array.from(bolum.querySelectorAll(".np-filter-btn"));
-    const kartlar = Array.from(bolum.querySelectorAll(".np-screen-card"));
+    const gruplar = Array.from(bolum.querySelectorAll(":scope > .wrap > .group"));
+    const ustIzgara = gruplar[0]?.querySelector(".grid");
+    const altGrup = gruplar[1];
+    const altIzgara = altGrup?.querySelector(".grid");
+    const tumKartlar = Array.from(bolum.querySelectorAll(".np-screen-card"));
     const sayfalama = bolum.querySelector(".np-pager");
     const sayfaButonlari = Array.from(bolum.querySelectorAll(".np-page-btn"));
 
@@ -150,15 +154,27 @@ function etkileşimiBaslat() {
         pBtn.setAttribute("aria-pressed", pNo === aktifSayfa ? "true" : "false");
       }
 
-      const bas = (aktifSayfa - 1) * SAYFA_BOYUTU;
-      const bit = bas + SAYFA_BOYUTU;
-
-      kartlar.forEach((kart, idx) => {
+      const eslesenKartlar = tumKartlar.filter((kart) => {
         const kartKat = kart.getAttribute("data-category");
-        const kategoriUygun = sayfaModu || kartKat === aktifKategori;
-        const sayfaUygun = !sayfaModu || (idx >= bas && idx < bit);
-        kart.hidden = !(kategoriUygun && sayfaUygun);
+        return sayfaModu || kartKat === aktifKategori;
       });
+
+      const gosterilecekKartlar = sayfaModu
+        ? eslesenKartlar.slice((aktifSayfa - 1) * SAYFA_BOYUTU, aktifSayfa * SAYFA_BOYUTU)
+        : eslesenKartlar.slice(0, SAYFA_BOYUTU);
+
+      for (const kart of tumKartlar) {
+        kart.hidden = false;
+      }
+
+      // Seçilen kartları her zaman en üst satırdan başlayacak şekilde iki ızgaraya dağıt
+      const ustKartlar = gosterilecekKartlar.slice(0, 3);
+      const altKartlar = gosterilecekKartlar.slice(3, 6);
+
+      if (ustIzgara) ustIzgara.replaceChildren(...ustKartlar);
+      if (altIzgara) altIzgara.replaceChildren(...altKartlar);
+      if (altGrup) altGrup.hidden = altKartlar.length === 0;
+      bolum.classList.toggle("is-single-row", altKartlar.length === 0);
     }
 
     for (const btn of filtreButonlari) {
@@ -176,7 +192,7 @@ function etkileşimiBaslat() {
       });
     }
 
-    for (const kart of kartlar) {
+    for (const kart of tumKartlar) {
       const tetik = kart.querySelector(".np-screen-card__trigger");
       if (!tetik) continue;
       tetik.addEventListener("click", () => {
