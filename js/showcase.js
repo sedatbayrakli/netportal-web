@@ -1,6 +1,6 @@
 // NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, tek satırlı yatay slider,
 // tam boy lightbox modalı, mobil menü kapanışı ve çalışan demo talep formu.
-import { SCREENSHOT_ITEMS } from "../data/screenshots.js?v=20261129";
+import { SCREENSHOT_ITEMS } from "../data/screenshots.js?v=20261129b";
 
 const EKRAN_HARITASI = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
 

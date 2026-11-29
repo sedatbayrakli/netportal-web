@@ -18,8 +18,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "İSG + KVKK",
     description: "Personelin atanan zorunlu İSG ve KVKK eğitimlerini, bitiş tarihlerini, tamamlama durumunu ve sertifikalarını tek panelde izlediği ekran.",
     url: "app.netportal.com.tr/mypages/myeducations",
-    thumb: "screenshots/thumbs/egitim-lms.jpg",
-    image: "screenshots/egitim-lms.jpg",
+    thumb: "screenshots/thumbs/egitim-lms.jpg?v=2",
+    image: "screenshots/egitim-lms.jpg?v=2",
     alt: "NetPortal Eğitimlerim, zorunlu İSG ve KVKK eğitimleri ekranı"
   },
   {
@@ -30,8 +30,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Video + Atama",
     description: "İSG, İlk Yardım ve KVKK video eğitim tanımlarının, StrictEducationPlayer içeriklerinin ve departman atamalarının yönetildiği ekran.",
     url: "app.netportal.com.tr/definitions/education",
-    thumb: "screenshots/thumbs/video-oynatici.jpg",
-    image: "screenshots/video-oynatici.jpg",
+    thumb: "screenshots/thumbs/video-oynatici.jpg?v=2",
+    image: "screenshots/video-oynatici.jpg?v=2",
     alt: "NetPortal Eğitim Sihirbazı ve Yönetim Sistemi ekranı"
   },
   {
@@ -42,8 +42,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "%70 Baraj · Gelişim",
     description: "Ön değerlendirme testi ve %70 geçme barajlı Son Test sertifika sınavlarının sonuç ve tarihlerinin yönetildiği sınav ekranı.",
     url: "app.netportal.com.tr/mypages/myquizies",
-    thumb: "screenshots/thumbs/sinav-motoru.jpg",
-    image: "screenshots/sinav-motoru.jpg",
+    thumb: "screenshots/thumbs/sinav-motoru.jpg?v=2",
+    image: "screenshots/sinav-motoru.jpg?v=2",
     alt: "NetPortal Ön Test ve Son Test sertifika sınavları ekranı"
   },
   {
@@ -54,8 +54,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Takvim + Uyum",
     description: "Planlanan, tamamlanan ve bekleyen eğitimlerin aylık takvim çizelgesiyle İSG zorunlu uyum oranının izlendiği ekran.",
     url: "app.netportal.com.tr/mypages/educationcalendar",
-    thumb: "screenshots/thumbs/egitim-takvimi.jpg",
-    image: "screenshots/egitim-takvimi.jpg",
+    thumb: "screenshots/thumbs/egitim-takvimi.jpg?v=2",
+    image: "screenshots/egitim-takvimi.jpg?v=2",
     alt: "NetPortal Eğitim Takvimi ve Zorunlu İSG Uyumu ekranı"
   },
   {
@@ -66,8 +66,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Resmi PDF Rapor",
     description: "Departman ve tarih bazlı eğitim tamamlama durumu, sınav sonucu, Ön Test / Son Test gelişim farkı (Δ) ve resmi PDF raporu.",
     url: "app.netportal.com.tr/reports/educationreport",
-    thumb: "screenshots/thumbs/sertifika-qr.jpg",
-    image: "screenshots/sertifika-qr.jpg",
+    thumb: "screenshots/thumbs/sertifika-qr.jpg?v=2",
+    image: "screenshots/sertifika-qr.jpg?v=2",
     alt: "NetPortal Genel Eğitim ve Ön Test Son Test gelişim raporu ekranı"
   },
 
@@ -80,8 +80,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "120+ Doküman",
     description: "Sağlıkta Kalite Standartları (SKS) prosedür, form ve planlarının revizyon, kontrollü kopya, zimmet ve denetim izi yönetimi.",
     url: "app.netportal.com.tr/quality-documents",
-    thumb: "screenshots/thumbs/sks-dokuman.jpg",
-    image: "screenshots/sks-dokuman.jpg",
+    thumb: "screenshots/thumbs/sks-dokuman.jpg?v=2",
+    image: "screenshots/sks-dokuman.jpg?v=2",
     alt: "NetPortal Kalite Doküman Yönetimi ISO 9001 ve Sağlıkta SKS ekranı"
   },
   {
@@ -92,8 +92,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "SKS Güvenlik",
     description: "Anonim veya kayıtlı olay bildirimi, ramak kala oranları, DÖF entegrasyonu ve SealCore zaman damgası takibini birleştiren SKS merkezi.",
     url: "app.netportal.com.tr/incidents",
-    thumb: "screenshots/thumbs/iobs-olay.jpg",
-    image: "screenshots/iobs-olay.jpg",
+    thumb: "screenshots/thumbs/iobs-olay.jpg?v=2",
+    image: "screenshots/iobs-olay.jpg?v=2",
     alt: "NetPortal İOBS istenmeyen olay ve ramak kala bildirim sistemi ekranı"
   },
   {
@@ -104,8 +104,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "PUKÖ Döngüsü",
     description: "Kök neden analizi, sorumlu departman ataması ve Planla-Uygula-Kontrol Et-Önlem Al aşama takibini yöneten kalite ekranı.",
     url: "app.netportal.com.tr/capa",
-    thumb: "screenshots/thumbs/dof-puko.jpg",
-    image: "screenshots/dof-puko.jpg",
+    thumb: "screenshots/thumbs/dof-puko.jpg?v=2",
+    image: "screenshots/dof-puko.jpg?v=2",
     alt: "NetPortal DÖF CAPA PUKÖ döngüsü yönetim ekranı"
   },
   {
@@ -116,8 +116,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "SKS Teftiş",
     description: "Sağlıkta Kalite Standartları komiteleri, 90 günlük periyot takibi, toplantı tutanakları, kararlar ve gecikme uyarıları.",
     url: "app.netportal.com.tr/quality/committees",
-    thumb: "screenshots/thumbs/komiteler.jpg",
-    image: "screenshots/komiteler.jpg",
+    thumb: "screenshots/thumbs/komiteler.jpg?v=2",
+    image: "screenshots/komiteler.jpg?v=2",
     alt: "NetPortal Komite, Kurul ve Toplantı Yönetimi ekranı"
   },
   {
@@ -128,8 +128,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Tek Tıkla DÖF",
     description: "Özdeğerlendirme ve iç denetim bulgularının ciddiyet derecesine göre izlendiği ve tek tıkla DÖF’e dönüştürüldüğü ekran.",
     url: "app.netportal.com.tr/quality/audit-findings",
-    thumb: "screenshots/thumbs/denetim-bulgulari.jpg",
-    image: "screenshots/denetim-bulgulari.jpg",
+    thumb: "screenshots/thumbs/denetim-bulgulari.jpg?v=2",
+    image: "screenshots/denetim-bulgulari.jpg?v=2",
     alt: "NetPortal İç Denetim Bulguları ve DÖF dönüşüm ekranı"
   },
   {
@@ -140,8 +140,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "≤30 Gün Uyarı",
     description: "Tıbbi cihaz envanteri, risk sınıfı, sonraki bakım tarihi, kalibrasyon geçerliliği ve süresi yaklaşan cihaz uyarıları.",
     url: "app.netportal.com.tr/equipment/manage",
-    thumb: "screenshots/thumbs/cihaz-kalibrasyon.jpg",
-    image: "screenshots/cihaz-kalibrasyon.jpg",
+    thumb: "screenshots/thumbs/cihaz-kalibrasyon.jpg?v=2",
+    image: "screenshots/cihaz-kalibrasyon.jpg?v=2",
     alt: "NetPortal SKS Cihaz Bakım ve Kalibrasyon Yönetimi ekranı"
   },
 
@@ -154,8 +154,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Resmi Tatil + CSV",
     description: "Onaylanan, bekleyen ve reddedilen izin taleplerini resmi tatillerle takvim ve liste görünümünde sunan 4857 İK ekranı.",
     url: "app.netportal.com.tr/companyPermissionCalendar",
-    thumb: "screenshots/thumbs/izin-4857.jpg",
-    image: "screenshots/izin-4857.jpg",
+    thumb: "screenshots/thumbs/izin-4857.jpg?v=2",
+    image: "screenshots/izin-4857.jpg?v=2",
     alt: "NetPortal Şirket İzin Takvimi ve Tüm İzinler ekranı"
   },
   {
@@ -166,8 +166,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "AES-256 + e-Devlet",
     description: "4857 Md. 75, e-Devlet barkod, NVI/TCKN doğrulama, AES-256 kriptolu arşiv ve yasal doluluk denetim matrisi.",
     url: "app.netportal.com.tr/personnel-dossiers",
-    thumb: "screenshots/thumbs/ozluk-kvkk.jpg",
-    image: "screenshots/ozluk-kvkk.jpg",
+    thumb: "screenshots/thumbs/ozluk-kvkk.jpg?v=2",
+    image: "screenshots/ozluk-kvkk.jpg?v=2",
     alt: "NetPortal Personel Özlük Dosyaları e-Devlet ve AES-256 yönetim paneli"
   },
   {
@@ -178,8 +178,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "RBAC + WhatsApp 2FA",
     description: "Personel rolleri, departman atamaları, WhatsApp 2FA etkinleştirme durumu ve Excel ile toplu personel aktarımı.",
     url: "app.netportal.com.tr/definitions/personnels",
-    thumb: "screenshots/thumbs/personel-listesi.jpg",
-    image: "screenshots/personel-listesi.jpg",
+    thumb: "screenshots/thumbs/personel-listesi.jpg?v=2",
+    image: "screenshots/personel-listesi.jpg?v=2",
     alt: "NetPortal Personel listesi, rol ve 2FA yönetim ekranı"
   },
 
@@ -188,13 +188,13 @@ export const SCREENSHOT_ITEMS = [
     id: "dashboard-ozet",
     category: "sealcore",
     categoryLabel: "SealCore & Yönetim",
-    title: "Platform & DevOps Merkezi",
-    badge: "Çoklu Kiracı",
-    description: "Çoklu kiracı kurum açılışı, SaaS lisans kilidi, yönetici atama, sistem hata günlüğü, WhatsApp altyapısı ve yedekleme kontrolü.",
+    title: "Kurumsal Yönetici Paneli",
+    badge: "Yönetim Özeti",
+    description: "İSG eğitim tamamlanma oranları, SKS doküman onayları, yaklaşan sertifikalar ve kurum içi özet metrikler tek gösterge panelinde toplanır.",
     url: "app.netportal.com.tr/dashboard/default",
-    thumb: "screenshots/thumbs/dashboard-ozet.jpg",
-    image: "screenshots/dashboard-ozet.jpg",
-    alt: "NetPortal Platform DevOps çoklu kiracı yönetim merkezi ekranı"
+    thumb: "screenshots/thumbs/dashboard-ozet.jpg?v=2",
+    image: "screenshots/dashboard-ozet.jpg?v=2",
+    alt: "NetPortal Kurumsal Yönetici Gösterge Paneli ekranı"
   },
   {
     id: "sealcore-denetci",
@@ -204,8 +204,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "RFC 3161 + SHA-256",
     description: "ISO 9001/SKS denetimleri için doküman revizyonlarını, DÖF kayıtlarını, TCKN maskeli imza föylerini ve .tsr kanıtlarını ZIP paketler.",
     url: "app.netportal.com.tr/quality/audit-evidence",
-    thumb: "screenshots/thumbs/sealcore-denetci.jpg",
-    image: "screenshots/sealcore-denetci.jpg",
+    thumb: "screenshots/thumbs/sealcore-denetci.jpg?v=2",
+    image: "screenshots/sealcore-denetci.jpg?v=2",
     alt: "NetPortal SKS Denetim Kanıt Paketi ve SealCore RFC 3161 dışa aktarım ekranı"
   },
   {
@@ -216,8 +216,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "24/48/72s Magic Link",
     description: "Dış denetçilere hesap açmadan 24/48/72 saatlik salt-okunur erişim ve SHA-256 özetli WhatsApp bağlantı gönderimi sağlar.",
     url: "app.netportal.com.tr/quality/auditor-links",
-    thumb: "screenshots/thumbs/dis-denetci-link.jpg",
-    image: "screenshots/dis-denetci-link.jpg",
+    thumb: "screenshots/thumbs/dis-denetci-link.jpg?v=2",
+    image: "screenshots/dis-denetci-link.jpg?v=2",
     alt: "NetPortal Süreli Dış Denetçi Erişim Bağlantıları ekranı"
   },
   {
@@ -228,8 +228,8 @@ export const SCREENSHOT_ITEMS = [
     badge: "Disk + Google Drive",
     description: "PostgreSQL (.dump), doküman (.zip) ve şifreli özlük yedeklerini yerel disk + Google Drive üzerinde zamanlayıp geri yükler.",
     url: "app.netportal.com.tr/management/backup",
-    thumb: "screenshots/thumbs/hibrit-yedekleme.jpg",
-    image: "screenshots/hibrit-yedekleme.jpg",
+    thumb: "screenshots/thumbs/hibrit-yedekleme.jpg?v=2",
+    image: "screenshots/hibrit-yedekleme.jpg?v=2",
     alt: "NetPortal 2'li Hibrit Yedekleme ve Geri Yükleme Merkezi ekranı"
   }
 ];
