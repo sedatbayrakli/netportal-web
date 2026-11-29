@@ -1,6 +1,6 @@
-// NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, 18 ekranlı 2 satırlı yatay slider,
+// NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, tek satırlı yatay slider,
 // tam boy lightbox modalı, mobil menü kapanışı ve çalışan demo talep formu.
-import { SCREENSHOT_ITEMS } from "../data/screenshots.js";
+import { SCREENSHOT_ITEMS } from "../data/screenshots.js?v=20261129";
 
 const EKRAN_HARITASI = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
 
@@ -155,9 +155,8 @@ function etkilesimiBaslat() {
       });
 
       const sutun = sutunSayisiBul();
-      const satir = eslesenKartlar.length <= sutun ? 1 : 2;
-      const gorunenKapasite = sutun * satir;
-      const adim = satir; // Her tıklamada 1 tam sütun (2 satır = 2 kart) ileri/geri kayar
+      const gorunenKapasite = sutun; // Her görünümde tek satır (3 / 2 / 1 kart)
+      const adim = sutun; // İleri/geri düğmeleri tam satır değiştirir
       const maxBaslangic = Math.max(0, eslesenKartlar.length - gorunenKapasite);
 
       if (baslangicIndeks > maxBaslangic) {
@@ -174,7 +173,6 @@ function etkilesimiBaslat() {
       }
 
       if (sliderRayi) {
-        sliderRayi.classList.toggle("is-single-row", satir === 1);
         sliderRayi.classList.remove("is-next", "is-prev");
         if (yon) {
           void sliderRayi.offsetWidth;

@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="assets/ui/doc/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <!-- NetPortal özel vitrin, sekmeler, çerçeve ve lightbox stilleri -->
-<link rel="stylesheet" href="css/netportal.css">
+<link rel="stylesheet" href="css/netportal.css?v=20261129">
 
 <!-- Hero giriş animasyonu koruma satırı -->
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -86,7 +86,7 @@
             <a class="menu-card span-3 start-10" href="#ekranlar">
               <div class="panel">
                 <div class="np-mock">
-                  <div class="np-mock__head"><span>18 Canlı Uygulama Ekranı</span><span class="np-mock__pill np-mock__pill--seal">v1.0.200</span></div>
+                  <div class="np-mock__head"><span>Canlı Uygulama Ekranları</span><span class="np-mock__pill np-mock__pill--seal">v1.0.200</span></div>
                   <div class="np-mock__row"><span>İSG, SKS, İK ve SealCore</span><b>İncele &rarr;</b></div>
                 </div>
               </div>
@@ -452,24 +452,24 @@
     </div>
   </section>
 
-  <!-- Bölüm 6: 18 Uygulama Ekranı Vitrini (kategori filtreli + 2 satırlı yatay slider + Lightbox) -->
+  <!-- Bölüm 6: Uygulama Ekranları Vitrini (kategori filtreli + tek satır yatay slider + Lightbox) -->
   <section class="section" id="ekranlar" aria-labelledby="screens-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="screens-h">NetPortal 18 uygulama ekranı vitrini</h2>
-        <p>İSG eğitim, Sağlıkta SKS, İK/özlük veya SealCore modüllerini filtreleyin; 2 satırlı galeriyi sağa ve sola kaydırıp tam boy inceleyin.</p>
+        <h2 id="screens-h">NetPortal uygulama ekranları</h2>
+        <p>İSG eğitim, Sağlıkta SKS, İK/özlük ve SealCore ekranlarını filtreleyin; tek satır galeride ileri geri gezip tam boy inceleyin.</p>
       </div>
 
       <div class="np-filter-bar">
         <div class="np-filters" role="group" aria-label="Ekran görüntüsü kategorileri">
-          <button class="np-filter-btn" type="button" data-filter="all" aria-pressed="true">Tümü (18)</button>
+          <button class="np-filter-btn" type="button" data-filter="all" aria-pressed="true">Tümü</button>
           <button class="np-filter-btn" type="button" data-filter="isg" aria-pressed="false">İSG Eğitim &amp; Sınav</button>
           <button class="np-filter-btn" type="button" data-filter="sks" aria-pressed="false">Sağlıkta SKS</button>
           <button class="np-filter-btn" type="button" data-filter="ik" aria-pressed="false">İK &amp; Özlük</button>
           <button class="np-filter-btn" type="button" data-filter="sealcore" aria-pressed="false">SealCore &amp; Yönetim</button>
         </div>
         <div class="np-slider-controls" aria-label="Galeri kaydırma kontrolleri">
-          <span class="np-slider-info" id="np-slider-info">1–6 / 18</span>
+          <span class="np-slider-info" id="np-slider-info">1–3 / 18</span>
           <button class="np-slider-btn" id="np-slider-prev" type="button" aria-label="Önceki ekranlar">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -913,7 +913,7 @@
           <h3>Platform</h3>
           <ul>
             <li><a href="#mimari">Mimari ve Güvenlik</a></li>
-            <li><a href="#ekranlar">18 Uygulama Ekranı</a></li>
+            <li><a href="#ekranlar">Uygulama Ekranları</a></li>
             <li><a href="#demo">Kurulum Sihirbazı</a></li>
           </ul>
         </div>
@@ -945,6 +945,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="js/showcase.js"></script>
+<script type="module" src="js/showcase.js?v=20261129"></script>
 </body>
 </html>

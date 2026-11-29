@@ -1,7 +1,7 @@
-// NetPortal tanıtım sayfası için DEV ortamından 1536x960 genişliğinde çekilen 18 gerçek ekran.
+// NetPortal tanıtım sayfası için DEV ortamından 1536x960 genişliğinde çekilen uygulama ekranları.
 
 export const SCREENSHOT_CATEGORIES = [
-  { id: "all", label: "Tümü (18)" },
+  { id: "all", label: "Tümü" },
   { id: "isg", label: "İSG Eğitim & Sınav" },
   { id: "sks", label: "Sağlıkta SKS" },
   { id: "ik", label: "İK & Özlük" },
