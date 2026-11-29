@@ -1,12 +1,11 @@
-// NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, 12 ekranlı galeri,
+// NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, 18 ekranlı 2 satırlı yatay slider,
 // tam boy lightbox modalı, mobil menü kapanışı ve çalışan demo talep formu.
 import { SCREENSHOT_ITEMS } from "../data/screenshots.js";
 
 const EKRAN_HARITASI = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
-const SAYFA_BOYUTU = 6;
 
-function etkileşimiBaslat() {
-  // 1. Lightbox modal kontrolü (hem süreç önizlemeleri hem galeri kartları açar)
+function etkilesimiBaslat() {
+  // 1. Lightbox modal kontrolü (hem süreç önizlemeleri hem 18 galeri kartı açar)
   const diyalog = document.getElementById("np-lightbox");
   const lbBaslik = document.getElementById("np-lb-title");
   const lbKategori = document.getElementById("np-lb-cat");
@@ -119,20 +118,18 @@ function etkileşimiBaslat() {
     });
   }
 
-  // 3. 12 Ekranlı Galeri: Kategori Filtreleme + 2 Sayfalık Düzgün Satır Yerleşimi
+  // 3. 18 Ekranlı Galeri: Kategori Filtreleme + 2 Satırlı İleri/Geri Yatay Kaydırmalı Slider
   const bolum = document.getElementById("ekranlar");
   if (bolum) {
     const filtreButonlari = Array.from(bolum.querySelectorAll(".np-filter-btn"));
-    const gruplar = Array.from(bolum.querySelectorAll(":scope > .wrap > .group"));
-    const ustIzgara = gruplar[0]?.querySelector(".grid");
-    const altGrup = gruplar[1];
-    const altIzgara = altGrup?.querySelector(".grid");
+    const sliderRayi = bolum.querySelector("#np-slider-track");
+    const oncekiBtn = bolum.querySelector("#np-slider-prev");
+    const sonrakiBtn = bolum.querySelector("#np-slider-next");
+    const sayacBilgi = bolum.querySelector("#np-slider-info");
     const tumKartlar = Array.from(bolum.querySelectorAll(".np-screen-card"));
-    const sayfalama = bolum.querySelector(".np-pager");
-    const sayfaButonlari = Array.from(bolum.querySelectorAll(".np-page-btn"));
 
     let aktifKategori = "all";
-    let aktifSayfa = 1;
+    let baslangicIndeks = 0;
 
     function gorunurKayitlar() {
       return SCREENSHOT_ITEMS.filter(
@@ -140,57 +137,99 @@ function etkileşimiBaslat() {
       );
     }
 
-    function galeriGuncelle() {
+    function sutunSayisiBul() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function galeriGuncelle(yon = "") {
       for (const btn of filtreButonlari) {
         const secili = btn.getAttribute("data-filter") === aktifKategori;
         btn.setAttribute("aria-pressed", secili ? "true" : "false");
       }
 
-      const sayfaModu = aktifKategori === "all";
-      if (sayfalama) sayfalama.hidden = !sayfaModu;
-
-      for (const pBtn of sayfaButonlari) {
-        const pNo = Number(pBtn.getAttribute("data-page") || "1");
-        pBtn.setAttribute("aria-pressed", pNo === aktifSayfa ? "true" : "false");
-      }
-
       const eslesenKartlar = tumKartlar.filter((kart) => {
         const kartKat = kart.getAttribute("data-category");
-        return sayfaModu || kartKat === aktifKategori;
+        return aktifKategori === "all" || kartKat === aktifKategori;
       });
 
-      const gosterilecekKartlar = sayfaModu
-        ? eslesenKartlar.slice((aktifSayfa - 1) * SAYFA_BOYUTU, aktifSayfa * SAYFA_BOYUTU)
-        : eslesenKartlar.slice(0, SAYFA_BOYUTU);
+      const sutun = sutunSayisiBul();
+      const satir = eslesenKartlar.length <= sutun ? 1 : 2;
+      const gorunenKapasite = sutun * satir;
+      const adim = satir; // Her tıklamada 1 tam sütun (2 satır = 2 kart) ileri/geri kayar
+      const maxBaslangic = Math.max(0, eslesenKartlar.length - gorunenKapasite);
 
-      for (const kart of tumKartlar) {
-        kart.hidden = false;
+      if (baslangicIndeks > maxBaslangic) {
+        baslangicIndeks = maxBaslangic;
+      }
+      if (baslangicIndeks < 0) {
+        baslangicIndeks = 0;
       }
 
-      // Seçilen kartları her zaman en üst satırdan başlayacak şekilde iki ızgaraya dağıt
-      const ustKartlar = gosterilecekKartlar.slice(0, 3);
-      const altKartlar = gosterilecekKartlar.slice(3, 6);
+      const aktifPencere = eslesenKartlar.slice(baslangicIndeks, baslangicIndeks + gorunenKapasite);
 
-      if (ustIzgara) ustIzgara.replaceChildren(...ustKartlar);
-      if (altIzgara) altIzgara.replaceChildren(...altKartlar);
-      if (altGrup) altGrup.hidden = altKartlar.length === 0;
-      bolum.classList.toggle("is-single-row", altKartlar.length === 0);
+      for (const kart of tumKartlar) {
+        kart.hidden = !aktifPencere.includes(kart);
+      }
+
+      if (sliderRayi) {
+        sliderRayi.classList.toggle("is-single-row", satir === 1);
+        sliderRayi.classList.remove("is-next", "is-prev");
+        if (yon) {
+          void sliderRayi.offsetWidth;
+          sliderRayi.classList.add(yon === "next" ? "is-next" : "is-prev");
+        }
+        sliderRayi.replaceChildren(...eslesenKartlar);
+      }
+
+      if (oncekiBtn) oncekiBtn.disabled = baslangicIndeks <= 0;
+      if (sonrakiBtn) sonrakiBtn.disabled = baslangicIndeks >= maxBaslangic;
+
+      if (sayacBilgi) {
+        const bas = eslesenKartlar.length ? baslangicIndeks + 1 : 0;
+        const bit = baslangicIndeks + aktifPencere.length;
+        sayacBilgi.textContent = `${bas}–${bit} / ${eslesenKartlar.length}`;
+      }
+
+      // Kaydırma adımını veri niteliğinde sakla
+      if (sliderRayi) sliderRayi.dataset.step = String(adim);
     }
 
     for (const btn of filtreButonlari) {
       btn.addEventListener("click", () => {
         aktifKategori = btn.getAttribute("data-filter") || "all";
-        aktifSayfa = 1;
-        galeriGuncelle();
+        baslangicIndeks = 0;
+        galeriGuncelle("next");
       });
     }
 
-    for (const pBtn of sayfaButonlari) {
-      pBtn.addEventListener("click", () => {
-        aktifSayfa = Number(pBtn.getAttribute("data-page") || "1");
-        galeriGuncelle();
-      });
+    function ilerle(delta) {
+      const adim = Number(sliderRayi?.dataset.step || "2");
+      const eski = baslangicIndeks;
+      baslangicIndeks += delta * adim;
+      galeriGuncelle(delta > 0 ? "next" : "prev");
+      if (baslangicIndeks === eski && delta < 0) baslangicIndeks = 0;
     }
+
+    oncekiBtn?.addEventListener("click", () => ilerle(-1));
+    sonrakiBtn?.addEventListener("click", () => ilerle(1));
+
+    // Dokunmatik ve trackpad yatay kaydırma (swipe) desteği
+    let dokunusX = 0;
+    sliderRayi?.addEventListener("touchstart", (e) => {
+      dokunusX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+
+    sliderRayi?.addEventListener("touchend", (e) => {
+      const bitisX = e.changedTouches[0]?.clientX || 0;
+      const fark = dokunusX - bitisX;
+      if (Math.abs(fark) > 42) {
+        ilerle(fark > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => galeriGuncelle(""));
 
     for (const kart of tumKartlar) {
       const tetik = kart.querySelector(".np-screen-card__trigger");
@@ -200,7 +239,7 @@ function etkileşimiBaslat() {
       });
     }
 
-    galeriGuncelle();
+    galeriGuncelle("");
   }
 
   // 4. Mobil menüde bölüm bağlantısına tıklandığında menüyü kapat
@@ -271,7 +310,7 @@ function etkileşimiBaslat() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", etkileşimiBaslat);
+  document.addEventListener("DOMContentLoaded", etkilesimiBaslat);
 } else {
-  etkileşimiBaslat();
+  etkilesimiBaslat();
 }
