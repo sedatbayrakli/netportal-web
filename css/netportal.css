@@ -1527,6 +1527,333 @@
   font-size: 14px;
 }
 
+/* Bölüm 7: Mobil Uygulama (iOS & Android Yakında) */
+#mobil {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow-x: clip;
+}
+
+#mobil > .wrap {
+  height: auto;
+  width: min(100% - 2 * var(--gut), var(--container));
+}
+
+.np-mobile-grid {
+  align-items: center;
+}
+
+.np-mobile-copy {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.np-mobile-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.np-mobile-copy h2 {
+  margin: 0;
+}
+
+.np-mobile-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.np-mobile-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.np-mobile-list li {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--np-border);
+}
+
+.np-mobile-list strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.np-mobile-list span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.np-store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.np-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: var(--np-navy);
+  color: #FFFFFF;
+  text-decoration: none;
+  border: 1px solid var(--np-navy);
+  transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.np-store-badge:hover {
+  background: var(--np-blue-deep);
+  border-color: var(--np-blue-deep);
+  transform: translateY(-1px);
+}
+
+.np-store-badge span {
+  display: grid;
+  line-height: 1.15;
+}
+
+.np-store-badge small {
+  font-size: 11px;
+  color: #CBD5E1;
+  font-weight: 500;
+}
+
+.np-store-badge b {
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.np-mobile-legal {
+  margin: 0;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.np-phone-stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 60%, #F1F5F9 100%);
+  border: 1px solid var(--np-border);
+  border-radius: var(--r-xl, 22px);
+}
+
+.np-phone-frame {
+  width: min(100%, 336px);
+  padding: 18px;
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  box-shadow: 0 24px 48px -22px rgb(17 25 54 / 0.24);
+  display: grid;
+  gap: 12px;
+}
+
+.np-phone__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #475569;
+}
+
+.np-phone__pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--np-blue-soft);
+  color: var(--np-navy);
+  font-family: var(--font-text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.np-phone__head {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--np-border);
+}
+
+.np-phone__head strong {
+  font-size: 17px;
+  color: #0F172A;
+}
+
+.np-phone__head span {
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.np-phone__card {
+  padding: 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--np-border);
+  display: grid;
+  gap: 6px;
+}
+
+.np-phone__card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.np-phone__card-row b {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.np-phone__card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.np-phone__progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.np-phone__progress i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--np-blue);
+}
+
+.np-phone__actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.np-phone__actions span {
+  padding: 9px 6px;
+  border-radius: 10px;
+  background: var(--np-blue-soft);
+  color: var(--np-navy);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 1279px) and (min-width: 1024px) {
+  #mobil {
+    padding-block: 76px 60px;
+  }
+  .np-mobile-copy {
+    gap: 12px;
+  }
+  .np-mobile-list {
+    gap: 8px;
+  }
+  .np-mobile-list li {
+    padding: 10px 12px;
+  }
+  .np-phone-stage {
+    padding: 18px;
+  }
+  .np-phone-frame {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .np-phone-stage {
+    margin-top: var(--s-4);
+  }
+}
+
+@media (max-width: 639px) {
+  #mobil {
+    padding-block: 64px 36px;
+  }
+  .np-mobile-copy {
+    gap: 8px;
+  }
+  .np-mobile-lead {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  .np-mobile-list {
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .np-mobile-list li {
+    padding: 8px 12px;
+  }
+  .np-mobile-list span {
+    display: none;
+  }
+  .np-store-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .np-store-badge {
+    min-height: 46px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .np-mobile-legal {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .np-phone-stage {
+    margin-top: 10px;
+    padding: 12px;
+  }
+  .np-phone-frame {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 20px;
+  }
+  .np-phone__head strong {
+    font-size: 15px;
+  }
+  .np-phone__head span {
+    font-size: 11.5px;
+  }
+  .np-phone__card {
+    padding: 9px 10px;
+    gap: 4px;
+  }
+  .np-phone__card p {
+    display: none;
+  }
+  .np-phone__actions span {
+    padding: 7px 4px;
+  }
+}
+
 /* Gizlilik ve kullanım koşulları alt sayfaları */
 .np-legal-page {
   padding-top: calc(var(--nav) + var(--s-8));
@@ -1534,11 +1861,69 @@
 }
 
 .np-legal-card {
-  max-width: 760px;
+  max-width: 780px;
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-4);
+}
+
+.np-legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.np-legal-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--np-border);
+  background: #F8FAFC;
+  color: #1E293B;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.np-legal-nav a[aria-current="page"] {
+  background: var(--np-navy);
+  border-color: var(--np-navy);
+  color: #FFFFFF;
+}
+
+.np-legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--np-border);
+  font-size: 13.5px;
+  color: #475569;
 }
 
 .np-legal-card h1 {
   font-size: clamp(32px, 4vw, 48px);
+  margin: 0;
+}
+
+.np-legal-card h2 {
+  font-size: 20px;
+  margin: 12px 0 0;
+  color: #0F172A;
+}
+
+.np-legal-card p,
+.np-legal-card li {
+  color: #334155;
+  line-height: 1.65;
+}
+
+.np-legal-card ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
 }

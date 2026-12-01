@@ -11,7 +11,7 @@ ENV TZ=Europe/Istanbul
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Yalnızca üretim web dosyalarını Nginx kök dizinine kopyala
-COPY index.html privacy.html terms.html favicon.svg share.jpg /usr/share/nginx/html/
+COPY index.html gizlilik.html kvkk.html privacy.html terms.html favicon.svg share.jpg /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY css /usr/share/nginx/html/css
 COPY data /usr/share/nginx/html/data

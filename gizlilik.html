@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetPortal: Gizlilik Politikası</title>
+<meta name="description" content="NetPortal web platformu ile iOS ve Android mobil uygulamalarının Gizlilik Politikası, veri işleme esasları ve hesap silme süreci.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://netportal.com.tr/gizlilik">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/css/netportal.css?v=20261201b">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f8fafc; --p-ink: #0f172a; --p-muted: #475569;
+  --p-accent: #1565c0; --p-accent-ink: #ffffff; --p-action: #1565c0; --p-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">İçeriğe geç</a>
+    <a class="nav__logo" href="/"><img src="/images/netportal-logo.png" alt="NetPortal" width="98" height="28"></a>
+    <div class="nav__actions" style="margin-left:auto">
+      <a class="btn btn--primary" href="/#demo">Demo Talep Et</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="np-legal-page">
+  <div class="wrap">
+    <article class="np-legal-card">
+      <nav class="np-legal-nav" aria-label="Yasal dokümanlar">
+        <a href="/gizlilik" aria-current="page">Gizlilik Politikası</a>
+        <a href="/kvkk">KVKK Aydınlatma Metni</a>
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
+      </nav>
+
+      <h1>Gizlilik Politikası</h1>
+      <div class="np-legal-meta">
+        <span>Kapsam: NetPortal Web &amp; Mobil (iOS / Android)</span>
+        <span>Son güncelleme: 01 Aralık 2026</span>
+      </div>
+
+      <p>Bu Gizlilik Politikası, NetPortal kurumsal web platformu ile yakında App Store (iOS) ve Google Play (Android) üzerinden sunulacak NetPortal Mobil uygulamasında işlenen kişisel verilerin nasıl toplandığını, kullanıldığını, korunduğunu ve silindiğini açıklar.</p>
+
+      <h2>1. Toplanan Veriler ve Mobil İzinler</h2>
+      <ul>
+        <li><strong>Kurumsal Hesap Bilgileri:</strong> Ad soyad, kurumsal e-posta adresi, telefon numarası, departman, görev ve rol tanımları.</li>
+        <li><strong>Eğitim, Kalite ve Özlük İşlemleri:</strong> Zorunlu İSG/KVKK eğitim izleme ilerlemesi, Ön/Son Test sınav sonuçları, QR sertifika kayıtları, SKS doküman Okudum-Anladım onayları, İOBS/DÖF bildirimleri ve 4857 izin kayıtları.</li>
+        <li><strong>Mobil Cihaz ve Bildirim Verileri:</strong> Yalnızca eğitim hatırlatmaları, doküman onayları ve izin bildirimlerini iletmek için anlık bildirim (push token) belirteci, uygulama sürümü ve hata teşhis kayıtları.</li>
+        <li><strong>Kamera ve Dosya Erişimi (İsteğe Bağlı):</strong> Kamera yalnızca QR sertifika/ekipman tarama ve belge fotoğrafı yükleme anında; dosya seçici yalnızca kullanıcı tarafından özlük veya kalite eki yüklendiğinde çalışır. Arka planda konum, rehber, mikrofon veya çapraz uygulama takibi (tracking) yapılmaz.</li>
+      </ul>
+
+      <h2>2. Verilerin Kullanım Amaçları</h2>
+      <p>Toplanan veriler yalnızca kurumunuzun İSG eğitim zorunluluklarını yerine getirmesi, Sağlıkta Kalite Standartları (SKS) doküman ve olay süreçlerini yönetmesi, 4857 sayılı İş Kanunu özlük/izin kayıtlarını tutması, WhatsApp 2FA kimlik doğrulamasını sağlaması ve SealCore RFC 3161 elektronik zaman damgası kanıtlarını üretmesi amacıyla işlenir.</p>
+
+      <h2>3. Üçüncü Taraf Paylaşımı ve Reklam Politikası</h2>
+      <p>NetPortal kişisel verilerinizi hiçbir koşulda satmaz, kiralamaz veya reklam/profilleme ağlarıyla paylaşmaz. Uygulamada üçüncü taraf reklam SDK'sı bulunmaz. Kurumsal verileriniz yalnızca yasal zorunluluklar veya kurumunuzun yetkilendirdiği altyapı entegrasyonları (örneğin şifreli Google Drive yedekleme veya 2FA mesaj iletimi) kapsamında en az veri ilkesiyle aktarılır.</p>
+
+      <h2>4. Veri Güvenliği ve Kurumsal İzolasyon</h2>
+      <ul>
+        <li>Her kurumun verileri PostgreSQL 16 üzerinde zorunlu kiracı izolasyonu (<code>CompanyId</code>) ve kurum başına ayrık dosya deposu (<code>tenant_{companyId}</code>) içinde tutulur.</li>
+        <li>Hassas özlük dosyaları AES-256 ile şifrelenir; herkese açık doğrulama ekranlarında ve SealCore <code>.tsr</code> mühürlerinde Zero-TCKN / Zero-PII yaklaşımı uygulanır.</li>
+        <li>Tüm istemci–sunucu trafiği TLS şifrelemesiyle taşınır; erişimler rol bazlı yetki matrisi (RBAC) ve iki adımlı doğrulama ile korunur.</li>
+      </ul>
+
+      <h2>5. Veri Saklama, Hesap ve Veri Silme Talebi</h2>
+      <p>Veriler işveren kurumun yasal saklama süreleri boyunca (6331 sayılı İSG Kanunu, 4857 sayılı İş Kanunu ve SKS mevzuatı gereğince) muhafaza edilir. Kullanıcı hesabınızın veya kişisel verilerinizin silinmesini talep etmek için kurum yöneticinize başvurabilir ya da kayıtlı kurumsal e-posta adresinizle doğrudan <a class="link" href="mailto:info@netportal.com.tr">info@netportal.com.tr</a> adresine silme talebi iletebilirsiniz. Yasal saklama yükümlülüğü bulunmayan kayıtlar talebinizin doğrulanmasını takiben en geç 30 gün içinde silinir veya anonimleştirilir.</p>
+
+      <h2>6. İletişim ve İlgili Belgeler</h2>
+      <p>Gizlilik uygulamalarımızla ilgili sorularınız için <a class="link" href="mailto:info@netportal.com.tr">info@netportal.com.tr</a> üzerinden bizimle iletişime geçebilirsiniz. Kişisel verilerin Türkiye mevzuatı kapsamındaki işlenme esasları için <a class="link" href="/kvkk">KVKK Aydınlatma Metni</a> sayfasını da inceleyebilirsiniz.</p>
+
+      <p><a class="link" href="/">Ana sayfaya dön</a></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>
