@@ -45,7 +45,7 @@
 
 <!-- Diyagram ve NetPortal özel stilleri -->
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="css/netportal.css?v=20261201d">
+<link rel="stylesheet" href="css/netportal.css?v=20261202a">
 
 <!-- Hero giriş animasyonu koruma satırı -->
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -802,75 +802,237 @@
     </dialog>
   </section>
 
-  <!-- Bölüm 7: Mobil Uygulama (ground-surface, iOS & Android Yakında + Mağaza Uyumlu Yasal Bağlantılar) -->
+  <!-- Bölüm 7: Mobil Uygulama (ground-surface, Etkileşimli 5 Ekranlı iOS & Android Vitrini) -->
   <section class="section ground-surface" id="mobil" aria-labelledby="mobil-h">
     <div class="wrap">
       <div class="grid np-mobile-grid">
         <div class="span-6 np-mobile-copy">
           <div class="np-mobile-badges">
-            <span class="np-seal-badge">iOS &amp; Android &middot; Yakında</span>
+            <span class="np-seal-badge">iOS &amp; Android &middot; NetPortal Mobil</span>
           </div>
-          <h2 id="mobil-h">NetPortal mobil uygulaması yakında</h2>
-          <p class="np-mobile-lead">İSG eğitimlerini cep telefonunuzdan tamamlayın, SKS doküman onaylarını anında verin ve izin süreçlerinizi sahada takip edin.</p>
+          <h2 id="mobil-h">Tüm kurumsal süreçler tek mobil uygulamada</h2>
+          <p class="np-mobile-lead">Bordro ve SKS dokümanlarınızı SealCore zaman damgasıyla onaylayın, eğitim ve süreli sınavlarınızı tamamlayın, cihaz QR tarayın ve anonim Ramak Kala bildirimi gönderin.</p>
 
           <ul class="np-mobile-list">
             <li>
-              <strong>Mobil İSG Eğitim &amp; QR Sertifika</strong>
-              <span>Video eğitimler, Ön/Son Test sınavları ve QR doğrulamalı dijital sertifika cüzdanı.</span>
+              <strong>SealCore Zaman Damgalı Bordro &amp; SKS Onayı</strong>
+              <span>KVKK uyumlu yerel PDF önizleme, tek dokunuşta "Okudum, Onaylıyorum" mührü ve kriptografik kanıt indirme.</span>
             </li>
             <li>
-              <strong>Anlık SKS &amp; İOBS Bildirimleri</strong>
-              <span>Okudum-Anladım doküman onayı, ramak kala olay bildirimi ve DÖF görev takibi.</span>
+              <strong>Mobil İSG Eğitim, Süreli Sınav &amp; QR Sertifika</strong>
+              <span>Atanmış eğitimler, canlı geri sayımlı çoktan seçmeli sınavlar ve SealCore doğrulamalı dijital sertifika.</span>
             </li>
             <li>
-              <strong>Güvenli Giriş &amp; 4857 İzin Yönetimi</strong>
-              <span>Biyometrik doğrulama, WhatsApp 2FA koruması ve mobilden izin talebi oluşturma.</span>
+              <strong>Cihaz QR Okuyucu &amp; Anonim Ramak Kala (İOBS)</strong>
+              <span>Envanter QR tarama, bakım/kalibrasyon takibi ve Zero-PII anonim fotoğraflı olay bildirimi.</span>
+            </li>
+            <li>
+              <strong>Face ID / Parmak İzi &amp; Dinamik Modül Menüsü</strong>
+              <span>Donanım şifreli güvenli oturum ve kurumunuzun lisanslı modüllerine göre otomatik şekillenen sekmeler.</span>
             </li>
           </ul>
 
           <div class="np-store-badges" data-edge-free>
-            <a class="np-store-badge" href="#demo" aria-label="App Store iOS sürümü yakında — erken erişim ve demo talebi">
+            <a class="np-store-badge" href="#demo" aria-label="App Store iOS sürümü — erken erişim ve demo talebi">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.36 12.76c.02 2.48 2.18 3.31 2.2 3.32-.02.06-.34 1.18-1.13 2.34-.68 1-1.39 2-2.51 2.02-1.09.02-1.45-.65-2.7-.65-1.26 0-1.65.63-2.69.67-1.07.04-1.89-1.08-2.58-2.07-1.41-2.04-2.49-5.76-1.04-8.28.72-1.25 2-2.04 3.39-2.06 1.06-.02 2.06.71 2.7.71.65 0 1.86-.88 3.13-.75.53.02 2.03.22 2.99 1.63-.08.05-1.78 1.04-1.76 3.12Zm-2.06-6.11c.57-.69.96-1.66.85-2.62-.83.03-1.83.55-2.42 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.87-.47 2.44-1.16Z"/></svg>
-              <span><small>iOS · Yakında</small><b>App Store</b></span>
+              <span><small>iOS &middot; TestFlight</small><b>App Store</b></span>
             </a>
-            <a class="np-store-badge" href="#demo" aria-label="Google Play Android sürümü yakında — erken erişim ve demo talebi">
+            <a class="np-store-badge" href="#demo" aria-label="Google Play Android sürümü — erken erişim ve demo talebi">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.25 3.12c-.26.27-.41.68-.41 1.22v15.32c0 .54.15.95.41 1.22l.07.06 8.58-8.58v-.2L4.32 3.06l-.07.06Zm11.44 11.44-2.79-2.79v-.2l2.79-2.79.07.04 3.31 1.88c.95.54.95 1.42 0 1.96l-3.31 1.88-.07.02Zm.07-5.74L12.9 11.7 5.26 4.05c.29-.3.76-.34 1.32-.02l9.18 5.21Zm-9.18 11.15c-.56.32-1.03.28-1.32-.02l7.64-7.65 2.86 2.86-9.18 4.81Z"/></svg>
-              <span><small>Android · Yakında</small><b>Google Play</b></span>
+              <span><small>Android &middot; Erken Erişim</small><b>Google Play</b></span>
             </a>
           </div>
 
           <p class="np-mobile-legal">Mağaza uyumluluğu kapsamında <a class="link" href="/gizlilik">Gizlilik Politikası</a> ve <a class="link" href="/kvkk">KVKK Aydınlatma Metni</a> yayındadır.</p>
         </div>
 
-        <div class="span-6 start-7 frame np-phone-stage" role="img" aria-label="NetPortal iOS ve Android mobil uygulama ekran önizlemesi">
-          <div class="np-phone-frame">
-            <div class="np-phone__bar">
-              <span>09:41</span>
-              <span class="np-phone__pill">iOS &amp; Android · Yakında</span>
-            </div>
-            <div class="np-phone__head">
-              <strong>NetPortal Mobil</strong>
-              <span>Kurumsal Çalışan Portalı</span>
-            </div>
-            <div class="np-phone__card">
-              <div class="np-phone__card-row">
-                <span class="np-mock__pill">İSG Eğitim LMS</span>
-                <b>%90 Tamamlandı</b>
+        <div class="span-6 start-7 frame np-phone-stage" aria-label="NetPortal iOS ve Android etkileşimli mobil ekran önizlemesi">
+          <!-- Etkileşimli Ekran Sekmeleri -->
+          <div class="np-phone-tabs" role="tablist" aria-label="Mobil uygulama ekranları">
+            <button type="button" class="np-phone-tab is-active" role="tab" aria-selected="true" data-mobile-tab="dashboard">Ana Sayfa</button>
+            <button type="button" class="np-phone-tab" role="tab" aria-selected="false" data-mobile-tab="documents">Bordro &amp; SKS</button>
+            <button type="button" class="np-phone-tab" role="tab" aria-selected="false" data-mobile-tab="learning">Eğitim &amp; Sınav</button>
+            <button type="button" class="np-phone-tab" role="tab" aria-selected="false" data-mobile-tab="field">Saha &amp; QR</button>
+            <button type="button" class="np-phone-tab" role="tab" aria-selected="false" data-mobile-tab="profile">Profil</button>
+          </div>
+
+          <!-- iPhone Çerçevesi -->
+          <div class="np-iphone-shell">
+            <div class="np-iphone-island" aria-hidden="true"></div>
+            <div class="np-iphone-screen">
+
+              <!-- 1) ANA SAYFA -->
+              <div class="np-mob-view is-active" data-mobile-screen="dashboard">
+                <div class="np-mob-head">
+                  <small>2 Aralık 2026</small>
+                  <strong>Merhaba, Ayşe</strong>
+                  <span>Anadolu Sağlık Grubu</span>
+                </div>
+                <div class="np-mob-body">
+                  <p class="np-mob-lbl">Görev Özeti</p>
+                  <div class="np-mob-kpis">
+                    <div class="np-mob-card">
+                      <span class="np-mock__pill">Eğitim</span>
+                      <b>3</b>
+                      <small>Bekleyen Eğitim</small>
+                    </div>
+                    <div class="np-mob-card">
+                      <span class="np-mock__pill np-mock__pill--seal">Sınav</span>
+                      <b>1</b>
+                      <small>Bekleyen Sınav</small>
+                    </div>
+                  </div>
+                  <p class="np-mob-lbl">Hızlı İşlemler</p>
+                  <div class="np-mob-kpis">
+                    <button type="button" class="np-mob-card np-mob-card--btn" data-mobile-tab="documents">
+                      <strong>Bordro &amp; SKS</strong>
+                      <small>SealCore zaman damgalı</small>
+                    </button>
+                    <button type="button" class="np-mob-card np-mob-card--btn" data-mobile-tab="field">
+                      <strong>Hızlı Ramak Kala</strong>
+                      <small>Anonim veya fotoğraflı</small>
+                    </button>
+                  </div>
+                  <p class="np-mob-lbl">Kurumsal Duyurular</p>
+                  <div class="np-mob-card">
+                    <strong>Aralık Dönemi İSG Yenileme</strong>
+                    <small>Tüm personelimizin 15 Aralık tarihine kadar çevrimiçi eğitimi tamamlaması gerekmektedir.</small>
+                  </div>
+                </div>
               </div>
-              <p>Temel İSG Video Eğitimi &middot; Son Test’e geçmeye hazır</p>
-              <div class="np-phone__progress"><i style="width:90%"></i></div>
-            </div>
-            <div class="np-phone__card">
-              <div class="np-phone__card-row">
-                <span class="np-mock__pill np-mock__pill--seal">Sağlıkta SKS</span>
-                <b>Onay Bekliyor</b>
+
+              <!-- 2) BORDRO & SKS -->
+              <div class="np-mob-view" data-mobile-screen="documents" hidden>
+                <div class="np-mob-head">
+                  <small>KVKK Uyumlu Şifreli Akış</small>
+                  <strong>Bordro &amp; SKS Belgeleri</strong>
+                  <span>SealCore Zaman Damgalı Onay</span>
+                </div>
+                <div class="np-mob-body">
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <span class="np-mock__pill">Bordro</span>
+                      <span class="np-mob-tag np-mob-tag--warn">Onay Bekliyor</span>
+                    </div>
+                    <strong>Kasım 2026 Ücret Bordrosu</strong>
+                    <small>Dönem: 2026 / 11 &middot; Güvenli PDF</small>
+                    <div class="np-mob-cta np-mob-cta--green">Okudum, Onaylıyorum</div>
+                  </div>
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <span class="np-mock__pill">SKS Prosedür</span>
+                      <span class="np-mock__pill np-mock__pill--seal">Mühürlü</span>
+                    </div>
+                    <strong>PR-SKS-012 Enfeksiyon Talimatı</strong>
+                    <div class="np-mob-seal-box">
+                      <strong>SealCore Zaman Damgalı</strong>
+                      <small>Ref: SC-2026-88412 &middot; 01.12.2026 14:22</small>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <p>PR-SKS-012 Kontrollü Doküman &middot; Okudum-Anladım</p>
-            </div>
-            <div class="np-phone__actions">
-              <span>QR Sertifika</span>
-              <span>İOBS Bildir</span>
-              <span>İzin Talebi</span>
+
+              <!-- 3) EĞİTİM & SINAV -->
+              <div class="np-mob-view" data-mobile-screen="learning" hidden>
+                <div class="np-mob-head">
+                  <small>Kurumsal Akademi</small>
+                  <strong>Eğitim &amp; Sınavlar</strong>
+                  <span>İSG, SKS ve Sertifika Cüzdanı</span>
+                </div>
+                <div class="np-mob-body">
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <span class="np-mock__pill">İSG Eğitimi</span>
+                      <span class="np-mock__pill np-mock__pill--seal">Tamamlandı</span>
+                    </div>
+                    <strong>Temel İş Sağlığı ve Güvenliği</strong>
+                    <small>Süre: 45 dk &middot; QR Sertifika Hazır</small>
+                    <div class="np-mob-cta np-mob-cta--soft">SealCore Sertifikayı Gör</div>
+                  </div>
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <span class="np-mock__pill">15 dk Süreli</span>
+                      <span class="np-mob-tag np-mob-tag--warn">Bekliyor</span>
+                    </div>
+                    <strong>Hasta Güvenliği Değerlendirme</strong>
+                    <small>Geçme Notu: 70 &middot; Çoktan Seçmeli</small>
+                    <div class="np-mob-cta np-mob-cta--navy">Sınava Başla</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4) SAHA & QR -->
+              <div class="np-mob-view" data-mobile-screen="field" hidden>
+                <div class="np-mob-head">
+                  <small>Saha Operasyonları</small>
+                  <strong>Saha &amp; Cihaz QR</strong>
+                  <span>Kalibrasyon &amp; Ramak Kala (İOBS)</span>
+                </div>
+                <div class="np-mob-body">
+                  <div class="np-mob-cta np-mob-cta--navy">Kamera ile Cihaz QR Okut</div>
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <span class="np-mock__pill">BIO-EKG-042</span>
+                      <span class="np-mock__pill np-mock__pill--seal">AKTİF</span>
+                    </div>
+                    <strong>12 Kanallı EKG Cihazı</strong>
+                    <small>Acil Servis &middot; Seri: SN-884120</small>
+                    <div class="np-mob-kpis" style="margin-top:6px;">
+                      <div class="np-mob-mini np-mob-mini--green">
+                        <small>Kalibrasyon</small>
+                        <strong>42 gün kaldı</strong>
+                      </div>
+                      <div class="np-mob-mini">
+                        <small>Sonraki Bakım</small>
+                        <strong>18.01.2027</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="np-mob-card np-mob-card--info">
+                    <strong>Anonim Ramak Kala (Zero-PII)</strong>
+                    <small>Kimlik ve IP paylaşmadan fotoğraf ekleyerek anında bildirin.</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5) PROFİL -->
+              <div class="np-mob-view" data-mobile-screen="profile" hidden>
+                <div class="np-mob-head">
+                  <strong>Dr. Ayşe Yılmaz</strong>
+                  <span>ayse.yilmaz@kurum.com.tr</span>
+                  <small>Anadolu Sağlık Grubu</small>
+                </div>
+                <div class="np-mob-body">
+                  <div class="np-mob-card">
+                    <div class="np-mob-row">
+                      <strong>Face ID ile Hızlı Giriş</strong>
+                      <span class="np-mock__pill np-mock__pill--seal">Açık</span>
+                    </div>
+                    <small>Uygulama açılışında donanım destekli biyometrik kilit ister.</small>
+                  </div>
+                  <div class="np-mob-card">
+                    <p class="np-mob-lbl" style="margin-bottom:6px;">Kurumun Aktif Modülleri</p>
+                    <div class="np-mob-chips">
+                      <span class="np-mock__pill">Eğitim</span>
+                      <span class="np-mock__pill">Sınav</span>
+                      <span class="np-mock__pill">Bordro</span>
+                      <span class="np-mock__pill">SKS (EDYS)</span>
+                      <span class="np-mock__pill">Cihaz QR</span>
+                      <span class="np-mock__pill">İOBS</span>
+                      <span class="np-mock__pill">İSG</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Telefon Alt Sekme Çubuğu -->
+              <div class="np-mob-tabbar" aria-label="Mobil alt menü">
+                <button type="button" class="is-active" data-mobile-tab="dashboard">Ana Sayfa</button>
+                <button type="button" data-mobile-tab="learning">Eğitim</button>
+                <button type="button" data-mobile-tab="documents">Belgeler</button>
+                <button type="button" data-mobile-tab="field">Saha</button>
+                <button type="button" data-mobile-tab="profile">Profil</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1063,6 +1225,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="js/showcase.js?v=20261201d"></script>
+<script type="module" src="js/showcase.js?v=20261202a"></script>
 </body>
 </html>

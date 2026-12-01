@@ -1987,11 +1987,292 @@
 
 .np-phone-stage {
   display: grid;
-  place-items: center;
-  padding: clamp(20px, 3vw, 32px);
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 28px);
   background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 60%, #F1F5F9 100%);
   border: 1px solid var(--np-border);
   border-radius: var(--r-xl, 22px);
+}
+
+/* Etkileşimli Mobil Vitrin Sekmeleri */
+.np-phone-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.np-phone-tab {
+  appearance: none;
+  border: 1px solid var(--np-border);
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.np-phone-tab:hover {
+  border-color: var(--np-blue);
+  color: var(--np-navy);
+}
+
+.np-phone-tab.is-active {
+  background: var(--np-navy);
+  border-color: var(--np-navy);
+  color: #FFFFFF;
+}
+
+/* Gerçekçi iPhone Çerçevesi */
+.np-iphone-shell {
+  width: min(100%, 312px);
+  height: 560px;
+  padding: 9px;
+  border-radius: 42px;
+  background: var(--np-navy);
+  box-shadow: 0 28px 56px -22px rgb(17 25 54 / 0.35), 0 0 0 1px rgb(17 25 54 / 0.12);
+  position: relative;
+}
+
+.np-iphone-island {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 20px;
+  border-radius: 999px;
+  background: #020617;
+  z-index: 4;
+}
+
+.np-iphone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+}
+
+.np-mob-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.np-mob-view[hidden] {
+  display: none;
+}
+
+.np-mob-head {
+  background: linear-gradient(155deg, var(--np-navy) 0%, #1E3A8A 100%);
+  color: #FFFFFF;
+  padding: 38px 18px 20px;
+  display: grid;
+  gap: 2px;
+}
+
+.np-mob-head small {
+  font-size: 11px;
+  color: #BFDBFE;
+}
+
+.np-mob-head strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.np-mob-head span {
+  font-size: 11.5px;
+  color: #DBEAFE;
+}
+
+.np-mob-body {
+  flex: 1;
+  margin-top: -10px;
+  border-radius: 18px 18px 0 0;
+  background: #F8FAFC;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.np-mob-lbl {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.np-mob-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.np-mob-card {
+  background: #FFFFFF;
+  border: 1px solid var(--np-border);
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+
+.np-mob-card--btn {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.np-mob-card--btn:hover {
+  border-color: var(--np-blue);
+  background: #F8FAFC;
+}
+
+.np-mob-card--info {
+  background: var(--np-blue-soft);
+  border-color: #BFDBFE;
+}
+
+.np-mob-card b {
+  font-size: 20px;
+  line-height: 1.1;
+  color: #0F172A;
+  margin-top: 2px;
+}
+
+.np-mob-card strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.np-mob-card small {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #64748B;
+}
+
+.np-mob-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.np-mob-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.np-mob-tag--warn {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.np-mob-cta {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.np-mob-cta--green {
+  background: var(--np-seal);
+  color: #FFFFFF;
+}
+
+.np-mob-cta--navy {
+  background: var(--np-navy);
+  color: #FFFFFF;
+}
+
+.np-mob-cta--soft {
+  background: var(--np-seal-soft);
+  color: var(--np-seal-text);
+}
+
+.np-mob-seal-box {
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--np-seal-soft);
+  display: grid;
+  gap: 2px;
+}
+
+.np-mob-seal-box strong {
+  color: var(--np-seal-text);
+  font-size: 11px;
+}
+
+.np-mob-seal-box small {
+  color: var(--np-seal);
+  font-size: 10px;
+}
+
+.np-mob-mini {
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: var(--np-blue-soft);
+  display: grid;
+  gap: 1px;
+}
+
+.np-mob-mini--green {
+  background: var(--np-seal-soft);
+}
+
+.np-mob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.np-mob-tabbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--np-border);
+  background: #FFFFFF;
+  padding: 6px 4px 10px;
+}
+
+.np-mob-tabbar button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748B;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.np-mob-tabbar button.is-active {
+  color: var(--np-navy);
 }
 
 .np-phone-frame {

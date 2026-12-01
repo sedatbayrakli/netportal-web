@@ -345,6 +345,38 @@ function etkilesimiBaslat() {
       }
     });
   }
+
+  // Mobil uygulama vitrini (Bölüm 7): üst sekme ve telefon alt çubuğu senkron ekran geçişi
+  const mobilBolum = document.getElementById("mobil");
+  if (mobilBolum) {
+    const mobilSekmeler = mobilBolum.querySelectorAll("[data-mobile-tab]");
+    const mobilEkranlar = mobilBolum.querySelectorAll("[data-mobile-screen]");
+
+    const mobilEkranGoster = (hedef) => {
+      mobilEkranlar.forEach((ekran) => {
+        const aktif = ekran.getAttribute("data-mobile-screen") === hedef;
+        ekran.hidden = !aktif;
+        ekran.classList.toggle("is-active", aktif);
+      });
+
+      mobilSekmeler.forEach((buton) => {
+        const eslesiyor = buton.getAttribute("data-mobile-tab") === hedef;
+        if (buton.getAttribute("role") === "tab" || buton.closest(".np-mob-tabbar")) {
+          buton.classList.toggle("is-active", eslesiyor);
+        }
+        if (buton.getAttribute("role") === "tab") {
+          buton.setAttribute("aria-selected", eslesiyor ? "true" : "false");
+        }
+      });
+    };
+
+    mobilSekmeler.forEach((buton) => {
+      buton.addEventListener("click", () => {
+        const hedef = buton.getAttribute("data-mobile-tab");
+        if (hedef) mobilEkranGoster(hedef);
+      });
+    });
+  }
 }
 
 if (document.readyState === "loading") {
