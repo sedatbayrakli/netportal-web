@@ -1,11 +1,11 @@
 // NetPortal tanıtım sayfası etkileşimleri: süreç sekmeleri, tek satırlı yatay slider,
-// tam boy lightbox modalı, mobil menü kapanışı ve çalışan demo talep formu.
-import { SCREENSHOT_ITEMS } from "../data/screenshots.js?v=20261201";
+// tam boy lightbox modalı, mobil menü kapanışı ve demo@netportal.com.tr canlı demo formu.
+import { SCREENSHOT_ITEMS } from "../data/screenshots.js?v=20261201c";
 
 const EKRAN_HARITASI = new Map(SCREENSHOT_ITEMS.map((oge) => [oge.id, oge]));
 
 function etkilesimiBaslat() {
-  // 1. Lightbox modal kontrolü (hem süreç önizlemeleri hem 18 galeri kartı açar)
+  // 1. Lightbox modal kontrolü (hem süreç önizlemeleri hem galeri kartları açar)
   const diyalog = document.getElementById("np-lightbox");
   const lbBaslik = document.getElementById("np-lb-title");
   const lbKategori = document.getElementById("np-lb-cat");
@@ -118,7 +118,7 @@ function etkilesimiBaslat() {
     });
   }
 
-  // 3. 18 Ekranlı Galeri: Kategori Filtreleme + 2 Satırlı İleri/Geri Yatay Kaydırmalı Slider
+  // 3. Uygulama Ekranları Galerisi: Kategori Filtreleme + Tek Satırlı Yatay Slider
   const bolum = document.getElementById("ekranlar");
   if (bolum) {
     const filtreButonlari = Array.from(bolum.querySelectorAll(".np-filter-btn"));
@@ -155,16 +155,12 @@ function etkilesimiBaslat() {
       });
 
       const sutun = sutunSayisiBul();
-      const gorunenKapasite = sutun; // Her görünümde tek satır (3 / 2 / 1 kart)
-      const adim = sutun; // İleri/geri düğmeleri tam satır değiştirir
+      const gorunenKapasite = sutun;
+      const adim = sutun;
       const maxBaslangic = Math.max(0, eslesenKartlar.length - gorunenKapasite);
 
-      if (baslangicIndeks > maxBaslangic) {
-        baslangicIndeks = maxBaslangic;
-      }
-      if (baslangicIndeks < 0) {
-        baslangicIndeks = 0;
-      }
+      if (baslangicIndeks > maxBaslangic) baslangicIndeks = maxBaslangic;
+      if (baslangicIndeks < 0) baslangicIndeks = 0;
 
       const aktifPencere = eslesenKartlar.slice(baslangicIndeks, baslangicIndeks + gorunenKapasite);
 
@@ -190,7 +186,6 @@ function etkilesimiBaslat() {
         sayacBilgi.textContent = `${bas}–${bit} / ${eslesenKartlar.length}`;
       }
 
-      // Kaydırma adımını veri niteliğinde sakla
       if (sliderRayi) sliderRayi.dataset.step = String(adim);
     }
 
@@ -203,7 +198,7 @@ function etkilesimiBaslat() {
     }
 
     function ilerle(delta) {
-      const adim = Number(sliderRayi?.dataset.step || "2");
+      const adim = Number(sliderRayi?.dataset.step || "3");
       const eski = baslangicIndeks;
       baslangicIndeks += delta * adim;
       galeriGuncelle(delta > 0 ? "next" : "prev");
@@ -213,7 +208,7 @@ function etkilesimiBaslat() {
     oncekiBtn?.addEventListener("click", () => ilerle(-1));
     sonrakiBtn?.addEventListener("click", () => ilerle(1));
 
-    // Dokunmatik ve trackpad yatay kaydırma (swipe) desteği
+    // Dokunmatik yatay kaydırma (swipe) desteği
     let dokunusX = 0;
     sliderRayi?.addEventListener("touchstart", (e) => {
       dokunusX = e.changedTouches[0]?.clientX || 0;
@@ -255,16 +250,18 @@ function etkilesimiBaslat() {
     }
   }
 
-  // 5. Çalışan Demo Talep Formu (E-posta taslağı + Pano kopyalama, form action yok)
+  // 5. Canlı Demo Talep Formu (demo@netportal.com.tr AJAX gönderimi + mailto/WhatsApp/Kopyala yedeği)
   const demoForm = document.getElementById("np-demo-form");
   const demoSonuc = document.getElementById("np-demo-result");
   const demoMailto = document.getElementById("np-demo-mailto");
+  const demoWhatsapp = document.getElementById("np-demo-wa");
   const demoKopyala = document.getElementById("np-demo-copy");
   const demoOzet = document.getElementById("np-demo-summary");
+  const gonderBtn = demoForm?.querySelector('button[type="submit"]');
 
   if (demoForm && demoSonuc) {
     let sonMetin = "";
-    demoForm.addEventListener("submit", (olay) => {
+    demoForm.addEventListener("submit", async (olay) => {
       olay.preventDefault();
       if (!demoForm.checkValidity()) return;
 
@@ -284,12 +281,55 @@ function etkilesimiBaslat() {
       const konu = encodeURIComponent(`NetPortal Demo Talebi - ${kurum}`);
       const govde = encodeURIComponent(sonMetin);
       if (demoMailto) {
-        demoMailto.href = `mailto:info@netportal.com.tr?subject=${konu}&body=${govde}`;
+        demoMailto.href = `mailto:demo@netportal.com.tr?subject=${konu}&body=${govde}`;
       }
+      if (demoWhatsapp) {
+        demoWhatsapp.href = `https://wa.me/905512541122?text=${govde}`;
+      }
+
+      const orijinalYazi = gonderBtn?.textContent || "Demo Talep Et";
+      if (gonderBtn) {
+        gonderBtn.disabled = true;
+        gonderBtn.textContent = "Gönderiliyor...";
+      }
+
+      let iletildi = false;
+      try {
+        const yanit = await fetch("https://formsubmit.co/ajax/demo@netportal.com.tr", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name: ad,
+            organization: kurum,
+            email: eposta,
+            scope: modul,
+            _subject: `NetPortal Demo Talebi - ${kurum}`,
+            _template: "table"
+          })
+        });
+        if (yanit.ok) {
+          const veri = await yanit.json();
+          iletildi = veri?.success === "true" || veri?.success === true;
+        }
+      } catch {
+        iletildi = false;
+      } finally {
+        if (gonderBtn) {
+          gonderBtn.disabled = false;
+          gonderBtn.textContent = orijinalYazi;
+        }
+      }
+
       if (demoOzet) {
-        demoOzet.textContent = `${kurum} (${ad}) için canlı demo talebiniz hazırlandı. E-posta taslağını açabilir veya özeti kopyalayabilirsiniz.`;
+        demoOzet.textContent = iletildi
+          ? `${kurum} (${ad}) için demo talebiniz demo@netportal.com.tr adresine iletildi. Ekibimiz iş günlerinde en geç 24 saat içinde dönüş yapacaktır.`
+          : `${kurum} (${ad}) için demo talebiniz hazırlandı. Aşağıdan demo@netportal.com.tr adresine e-posta açabilir, WhatsApp üzerinden iletebilir veya özeti kopyalayabilirsiniz.`;
       }
       demoSonuc.hidden = false;
+      if (iletildi) demoForm.reset();
     });
 
     demoKopyala?.addEventListener("click", async () => {
@@ -301,7 +341,7 @@ function etkilesimiBaslat() {
           demoKopyala.textContent = "Özeti Kopyala";
         }, 2400);
       } catch {
-        demoKopyala.textContent = "info@netportal.com.tr";
+        demoKopyala.textContent = "demo@netportal.com.tr";
       }
     });
   }
