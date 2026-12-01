@@ -45,7 +45,7 @@
 
 <!-- Diyagram ve NetPortal özel stilleri -->
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="css/netportal.css?v=20261201c">
+<link rel="stylesheet" href="css/netportal.css?v=20261201d">
 
 <!-- Hero giriş animasyonu koruma satırı -->
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -73,8 +73,9 @@
               <a href="#sks-kalite">Sağlıkta SKS &amp; Kalite<span>Okudum-Anladım, İOBS, DÖF ve Kalibrasyon</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">Ekipler, Güvenlik ve Mobil</p>
-              <a href="#senaryolar">Kullanım Senaryoları<span>Hastane kalite, İSG uzmanı ve İK yöneticisi akışları</span></a>
+              <p class="t-label">Ekipler, İK ve Güvenlik</p>
+              <a href="#ik-ozluk">İK, İzin, Bordro &amp; Yedekleme<span>3 imzalı izin, şifreli özlük ve 2’li yedekleme</span></a>
+              <a href="#senaryolar">Çözüm Senaryoları<span>Hastane kalite, İSG uzmanı ve İK süreç rahatlaması</span></a>
               <a href="#mimari">Güvenlik &amp; Zaman Damgası<span>İzole veritabanı, AES-256 ve RFC 3161</span></a>
               <a href="#sss">Sık Sorulan Sorular<span>Kurulum, veri aktarımı ve edinim modelleri</span></a>
             </div>
@@ -93,7 +94,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#isg-egitim">İSG Eğitim</a></div>
       <div class="nav__item"><a class="nav__link" href="#sks-kalite">Sağlık SKS</a></div>
-      <div class="nav__item"><a class="nav__link" href="#senaryolar">Çözümler</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ik-ozluk">İK &amp; Özlük</a></div>
       <div class="nav__item"><a class="nav__link" href="#ekranlar">Ekranlar</a></div>
       <div class="nav__item"><a class="nav__link" href="#mobil">Mobil</a></div>
       <div class="nav__item"><a class="nav__link" href="#sss">SSS</a></div>
@@ -122,8 +123,8 @@
 
         <div class="hero__window np-hero-screen" role="img" aria-label="NetPortal Kalite Doküman Yönetimi (ISO 9001 ve Sağlıkta SKS): prosedür, revizyon arşivi ve zimmet takibi">
           <picture>
-            <source media="(max-width: 767px)" srcset="screenshots/thumbs/sks-dokuman.jpg?v=4">
-            <img class="np-hero-img" src="screenshots/sks-dokuman.jpg?v=4" alt="" width="1280" height="800">
+            <source media="(max-width: 767px)" srcset="screenshots/thumbs/sks-dokuman.jpg?v=5">
+            <img class="np-hero-img" src="screenshots/sks-dokuman.jpg?v=5" alt="" width="1280" height="800">
           </picture>
         </div>
       </div>
@@ -178,7 +179,7 @@
                 <span class="np-seal-badge np-seal-badge--sm" data-tab-badge>İleri Sarma Engelli</span>
               </div>
               <div class="np-stage-card__viewport">
-                <img data-tab-img src="screenshots/thumbs/video-oynatici.jpg?v=4" alt="NetPortal Eğitim Sihirbazı ve Otomatik Atama ekranı" width="720" height="450" loading="lazy">
+                <img data-tab-img src="screenshots/thumbs/video-oynatici.jpg?v=5" alt="NetPortal Eğitim Sihirbazı ve Otomatik Atama ekranı" width="720" height="450" loading="lazy">
               </div>
             </div>
           </div>
@@ -218,7 +219,7 @@
                 <span class="np-seal-badge np-seal-badge--sm" data-tab-badge>Filigranlı PDF</span>
               </div>
               <div class="np-stage-card__viewport">
-                <img data-tab-img src="screenshots/thumbs/sks-dokuman.jpg?v=4" alt="NetPortal Kalite Doküman Yönetimi ISO 9001 ve Sağlıkta SKS ekranı" width="720" height="450" loading="lazy">
+                <img data-tab-img src="screenshots/thumbs/sks-dokuman.jpg?v=5" alt="NetPortal Kalite Doküman Yönetimi ISO 9001 ve Sağlıkta SKS ekranı" width="720" height="450" loading="lazy">
               </div>
             </div>
           </div>
@@ -256,8 +257,68 @@
     </div>
   </section>
 
-  <!-- Bölüm 4: Ekipler İçin Çözüm Senaryoları & Mevzuat Uyumu (ground-surface, yapay widgetlar yerine gerçekçi rol kartları) -->
-  <section class="section ground-surface" id="senaryolar" aria-labelledby="scenarios-h">
+  <!-- Bölüm 4: İK Süreçleri — İzin Talep/Onay, Bordro, Özlük Dosyası ve Özel Yedekleme (ground-surface, etkileşimli) -->
+  <section class="section ground-surface" id="ik-ozluk" aria-labelledby="ik-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ik-h">İK süreçleri: izin, bordro, özlük ve özel yedekleme</h2>
+        <p>4857 izin talep ve 3 imzalı onay akışı, dijital bordro tebellüğü, şifreli özlük dosyası ve özlük belgelerine özel 2’li hibrit yedekleme tek panelde çalışır.</p>
+      </div>
+
+      <div class="grid np-workflow" data-np-tabs>
+        <div class="span-5 np-workflow__tabs" role="tablist" aria-label="İK ve özlük süreç adımları">
+          <button class="np-step-tab np-ik-tab is-active" type="button" role="tab" aria-selected="true" data-screen="ozluk-kvkk">
+            <span class="np-step-tab__body">
+              <strong>Şifreli Özlük Dosyası &amp; Dijital Bordro Tebellüğü</strong>
+              <span>4857 Md. 75 eksik evrak matrisi, e-Devlet barkod kontrolü, AES-256 arşiv ve zaman damgalı bordro onayı.</span>
+            </span>
+          </button>
+          <button class="np-step-tab np-ik-tab" type="button" role="tab" aria-selected="false" data-screen="izin-4857">
+            <span class="np-step-tab__body">
+              <strong>İzin Talep, Kıdem Hesabı &amp; 3 İmzalı Onay Akışı</strong>
+              <span>Kıdem/yaş hak edişi ve resmi tatiller otomatik düşülür; yönetici → İK → personel onaylı 3 imzalı PDF oluşur.</span>
+            </span>
+          </button>
+          <button class="np-step-tab np-ik-tab" type="button" role="tab" aria-selected="false" data-screen="hibrit-yedekleme">
+            <span class="np-step-tab__body">
+              <strong>Özlük &amp; Bordroya Özel 2’li Hibrit Yedekleme</strong>
+              <span>Şifreli personel özlük arşivi (.zip) ve veritabanı (.dump) yedekleri yerel disk ile Google Drive’a planlı kaydedilir.</span>
+            </span>
+          </button>
+          <button class="np-step-tab np-ik-tab" type="button" role="tab" aria-selected="false" data-screen="personel-listesi">
+            <span class="np-step-tab__body">
+              <strong>Personel Rehberi &amp; WhatsApp 2FA Yetki</strong>
+              <span>Excel’den toplu personel aktarımı, departman atamaları ve çift doğrulamalı İK erişim kilidi tek ekrandadır.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="span-6 start-7 np-stage-wrap">
+          <div class="np-stage-card">
+            <div class="np-browser">
+              <div class="np-browser__bar" aria-hidden="true">
+                <span class="np-browser__url" data-tab-url>app.netportal.com.tr/ozluk-ik</span>
+                <span class="np-seal-badge np-seal-badge--sm" data-tab-badge>AES-256 + e-Devlet</span>
+              </div>
+              <div class="np-stage-card__viewport">
+                <img data-tab-img src="screenshots/thumbs/ozluk-kvkk.jpg?v=5" alt="NetPortal Personel Özlük Dosyaları e-Devlet ve AES-256 yönetim paneli" width="720" height="450" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="np-stage-card__foot">
+            <div>
+              <h3 data-tab-title>Personel Özlük Dosyaları (İK)</h3>
+              <p data-tab-desc>4857 Md. 75, e-Devlet barkod, NVI/TCKN doğrulama, AES-256 şifreli arşiv ve yasal evrak doluluk denetim matrisi.</p>
+            </div>
+            <button class="btn btn--secondary np-stage-card__btn" type="button" data-tab-zoom>Tam Boy İncele</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm 5: Ekipler İçin Çözüm & İK Rahatlatma Senaryoları (beyaz zemin) -->
+  <section class="section" id="senaryolar" aria-labelledby="scenarios-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="scenarios-h">Her ekip için tek kurumsal omurga</h2>
@@ -290,12 +351,27 @@
         <article class="card np-role-card span-4">
           <span class="np-role-card__tag">4857 İş Kanunu &amp; KVKK</span>
           <h3>İK &amp; Kurum Yöneticileri</h3>
-          <p>Yıllık izin hak edişlerini kıdem ve yaş korumasıyla hesaplayın; 4857 Md. 75 özlük evraklarını şifreli arşivde eksiksiz tutun.</p>
+          <p>İzin talep-onay, bordro tebellüğü ve 4857 özlük evraklarını özel şifreli yedekleme güvencesiyle tek merkezden yönetin.</p>
           <ul>
             <li>e-Devlet barkod doğrulamalı dijital özlük matrisi</li>
             <li>3 imzalı resmi yıllık izin belgesi ve bordro onayı</li>
-            <li>Destek talebi ve izin akışlarının merkezi yönetimi</li>
+            <li>Özlük arşivi ve veritabanı için ikili otomatik yedekleme</li>
           </ul>
+        </article>
+      </div>
+
+      <div class="grid np-relief-grid" aria-label="Süreçler pratikte nasıl rahatlar">
+        <article class="card np-relief-card span-4">
+          <strong>İzin Talep &amp; Onay Akışı</strong>
+          <p>Kağıt form ve Excel’de kıdem hesabı biter: personel izin ister, resmi tatiller düşülür, onaylanan 3 imzalı PDF özlük dosyasına eklenir.</p>
+        </article>
+        <article class="card np-relief-card span-4">
+          <strong>Aylık Bordro &amp; Eksik Evrak</strong>
+          <p>Islak imza toplamak ve teftiş öncesi klasör taramak biter: çalışanlar bordrosunu dijital onaylar, özlük matrisi eksik belgeleri anında uyarır.</p>
+        </article>
+        <article class="card np-relief-card span-4">
+          <strong>Özlük &amp; Bordro Özel Yedeklemesi</strong>
+          <p>Manuel kopyalama ve veri kaybı kaygısı biter: AES-256 şifreli özlük arşivi (.zip) ve veritabanı (.dump) yerel disk ile Google Drive’a yedeklenir.</p>
         </article>
       </div>
 
@@ -406,7 +482,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/egitim-yonetimi</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/video-oynatici.jpg?v=4" alt="NetPortal Eğitim Sihirbazı ve Yönetim Sistemi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/video-oynatici.jpg?v=5" alt="NetPortal Eğitim Sihirbazı ve Yönetim Sistemi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İSG Eğitim &amp; Sınav</span><span class="np-seal-badge np-seal-badge--sm">İleri Sarma Engelli</span></div>
@@ -422,7 +498,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/sks-dokuman</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sks-dokuman.jpg?v=4" alt="NetPortal Sağlıkta SKS kontrollü doküman yönetimi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sks-dokuman.jpg?v=5" alt="NetPortal Sağlıkta SKS kontrollü doküman yönetimi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span><span class="np-seal-badge np-seal-badge--sm">Filigranlı PDF</span></div>
@@ -438,7 +514,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/ozluk-ik</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/ozluk-kvkk.jpg?v=4" alt="NetPortal personel özlük dosyaları AES-256 ve e-Devlet ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/ozluk-kvkk.jpg?v=5" alt="NetPortal personel özlük dosyaları AES-256 ve e-Devlet ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İK &amp; Özlük</span><span class="np-seal-badge np-seal-badge--sm">AES-256</span></div>
@@ -454,7 +530,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/sinav-analiz</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sinav-motoru.jpg?v=4" alt="NetPortal Ön Test ve Son Test gelişim ve karşılaştırma raporu ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sinav-motoru.jpg?v=5" alt="NetPortal Ön Test ve Son Test gelişim ve karşılaştırma raporu ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İSG Eğitim &amp; Sınav</span><span class="np-seal-badge np-seal-badge--sm">%70 Baraj</span></div>
@@ -470,7 +546,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/egitim-rapor</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sertifika-qr.jpg?v=4" alt="NetPortal Genel Eğitim ve Resmi PDF raporu ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sertifika-qr.jpg?v=5" alt="NetPortal Genel Eğitim ve Resmi PDF raporu ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İSG Eğitim &amp; Sınav</span><span class="np-seal-badge np-seal-badge--sm">Resmi PDF</span></div>
@@ -486,7 +562,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/egitimlerim</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/egitim-lms.jpg?v=4" alt="NetPortal Personel Eğitimlerim ve sertifika takip ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/egitim-lms.jpg?v=5" alt="NetPortal Personel Eğitimlerim ve sertifika takip ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İSG Eğitim &amp; Sınav</span><span class="np-seal-badge np-seal-badge--sm">İSG + KVKK</span></div>
@@ -502,7 +578,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/takvim</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/egitim-takvimi.jpg?v=4" alt="NetPortal Eğitim Takvimi ve 6331 İSG Uyumu ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/egitim-takvimi.jpg?v=5" alt="NetPortal Eğitim Takvimi ve 6331 İSG Uyumu ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İSG Eğitim &amp; Sınav</span><span class="np-seal-badge np-seal-badge--sm">6331 Uyum</span></div>
@@ -518,7 +594,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/iobs</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/iobs-olay.jpg?v=4" alt="NetPortal İOBS istenmeyen olay ve ramak kala bildirim ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/iobs-olay.jpg?v=5" alt="NetPortal İOBS istenmeyen olay ve ramak kala bildirim ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span></div>
@@ -534,7 +610,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/dof-puko</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dof-puko.jpg?v=4" alt="NetPortal DÖF CAPA PUKÖ döngüsü ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dof-puko.jpg?v=5" alt="NetPortal DÖF CAPA PUKÖ döngüsü ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span><span class="np-seal-badge np-seal-badge--sm">PUKÖ</span></div>
@@ -550,7 +626,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/komiteler</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/komiteler.jpg?v=4" alt="NetPortal SKS Komite, Kurul ve Toplantı Yönetimi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/komiteler.jpg?v=5" alt="NetPortal SKS Komite, Kurul ve Toplantı Yönetimi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span><span class="np-seal-badge np-seal-badge--sm">SKS Teftiş</span></div>
@@ -566,7 +642,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/denetim-bulgulari</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/denetim-bulgulari.jpg?v=4" alt="NetPortal İç Denetim Bulguları ve DÖF dönüşüm ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/denetim-bulgulari.jpg?v=5" alt="NetPortal İç Denetim Bulguları ve DÖF dönüşüm ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span><span class="np-seal-badge np-seal-badge--sm">Tek Tıkla DÖF</span></div>
@@ -582,7 +658,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/cihaz-kalibrasyon</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/cihaz-kalibrasyon.jpg?v=4" alt="NetPortal SKS cihaz bakım ve kalibrasyon yönetimi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/cihaz-kalibrasyon.jpg?v=5" alt="NetPortal SKS cihaz bakım ve kalibrasyon yönetimi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">Sağlıkta SKS</span></div>
@@ -598,7 +674,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/izin-takvimi</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/izin-4857.jpg?v=4" alt="NetPortal şirket izin takvimi ve onaylar ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/izin-4857.jpg?v=5" alt="NetPortal şirket izin takvimi ve onaylar ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İK &amp; Özlük</span><span class="np-seal-badge np-seal-badge--sm">4857 Takvim</span></div>
@@ -614,7 +690,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/personel-rehberi</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/personel-listesi.jpg?v=4" alt="NetPortal personel listesi, rol ve WhatsApp 2FA yönetimi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/personel-listesi.jpg?v=5" alt="NetPortal personel listesi, rol ve WhatsApp 2FA yönetimi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">İK &amp; Özlük</span><span class="np-seal-badge np-seal-badge--sm">WhatsApp 2FA</span></div>
@@ -630,7 +706,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/kanit-paketi</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sealcore-denetci.jpg?v=4" alt="NetPortal Denetim Kanıt Paketi ve SealCore RFC 3161 ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/sealcore-denetci.jpg?v=5" alt="NetPortal Denetim Kanıt Paketi ve SealCore RFC 3161 ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">SealCore &amp; Yönetim</span><span class="np-seal-badge np-seal-badge--sm">RFC 3161</span></div>
@@ -646,7 +722,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/dis-denetci</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dis-denetci-link.jpg?v=4" alt="NetPortal Süreli Dış Denetçi Erişim Bağlantıları ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dis-denetci-link.jpg?v=5" alt="NetPortal Süreli Dış Denetçi Erişim Bağlantıları ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">SealCore &amp; Yönetim</span><span class="np-seal-badge np-seal-badge--sm">24/48/72 Saat</span></div>
@@ -662,7 +738,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/yedekleme</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/hibrit-yedekleme.jpg?v=4" alt="NetPortal 2'li Hibrit Yedekleme ve Geri Yükleme Merkezi ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/hibrit-yedekleme.jpg?v=5" alt="NetPortal 2'li Hibrit Yedekleme ve Geri Yükleme Merkezi ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">SealCore &amp; Yönetim</span><span class="np-seal-badge np-seal-badge--sm">Google Drive</span></div>
@@ -678,7 +754,7 @@
             <button class="np-screen-card__trigger" type="button">
               <div class="np-browser">
                 <div class="np-browser__bar"><span class="np-browser__url">app.netportal.com.tr/yonetici-ozeti</span></div>
-                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dashboard-ozet.jpg?v=4" alt="NetPortal Kurumsal Yönetici Paneli ekranı" width="720" height="450" loading="lazy"></div>
+                <div class="np-browser__viewport"><img class="np-browser__img" src="screenshots/thumbs/dashboard-ozet.jpg?v=5" alt="NetPortal Kurumsal Yönetici Paneli ekranı" width="720" height="450" loading="lazy"></div>
               </div>
               <div class="np-screen-card__body">
                 <div class="np-screen-card__meta"><span class="np-screen-card__cat">SealCore &amp; Yönetim</span></div>
@@ -943,7 +1019,7 @@
           <ul>
             <li><a href="#isg-egitim">İSG Eğitim ve Sınav LMS</a></li>
             <li><a href="#sks-kalite">Sağlıkta SKS ve İOBS</a></li>
-            <li><a href="#senaryolar">4857 İzin ve Özlük</a></li>
+            <li><a href="#ik-ozluk">İK, İzin, Bordro ve Özlük</a></li>
             <li><a href="#mimari">SealCore RFC 3161</a></li>
           </ul>
         </div>
@@ -987,6 +1063,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="js/showcase.js?v=20261201c"></script>
+<script type="module" src="js/showcase.js?v=20261201d"></script>
 </body>
 </html>
